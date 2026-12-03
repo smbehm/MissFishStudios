@@ -8,7 +8,9 @@
                diagram (inline SVG), AVA15
                7.1.4 channel map, operating modes (Studio / Listen / Gaming and Cinema / Club Live Stream),
                control and automation plan, open items) and Lighting
-               Design (coming soon). Tabs switch via #sound / #lighting.
+               Design (Basic client view + Advanced install spec, from the
+               Sep 25 2026 lighting proposal). Hashes: #sound, #lighting,
+               #lighting-advanced.
                No external dependencies: edit this file and push to update
                the GitHub Pages site.
   Owner:       Sean Behm / Acoustic Images
@@ -20,8 +22,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Bump both on every update: version +1, timestamp in UTC (ISO 8601). -->
-<meta name="page-version" content="v4">
-<meta name="page-updated" content="2026-12-03T04:51:00Z">
+<meta name="page-version" content="v5">
+<meta name="page-updated" content="2026-12-03T04:56:00Z">
 <title>Miss Fish Studios – Design Plan</title>
 <style>
   :root{
@@ -88,6 +90,36 @@
   .soon{background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);padding:72px 24px;text-align:center;margin-top:24px}
   .soon-h{justify-content:center;font-size:30px;margin:10px 0 12px}
   .soon p{color:var(--muted);max-width:560px;margin:0 auto}
+  .viewbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .seg{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg-btn{background:none;border:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;padding:6px 16px;border-radius:999px;cursor:pointer}
+  .seg-btn.active{background:var(--accent);color:#111}
+  .viewhint{color:var(--muted);font-size:13px;margin:8px 0 0}
+  #panel-lighting .adv-only{display:none} #panel-lighting.adv .adv-only{display:block}
+  #panel-lighting p.adv-only{display:none} #panel-lighting.adv p.adv-only{display:block}
+  #panel-lighting.adv .basic-only{display:none}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .stat .sv{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.01em}
+  .stat .sk{color:var(--muted);font-size:13px;margin-top:2px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .pkg{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent2);border-radius:var(--radius);padding:18px 20px}
+  .pkg.pro{border-top-color:var(--accent)}
+  .pkg .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .pkg .price-big{font-size:30px;font-weight:700;color:#fff;margin-top:6px}
+  .pkg .d{color:var(--muted);font-size:14px;margin-bottom:10px}
+  .pkg ul{font-size:14px}
+  .chartbox{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-top:10px}
+  .chartbox svg{display:block;width:100%;height:auto}
+  .chartbox .legend{margin-top:6px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px}
+  ol.seq{counter-reset:s;list-style:none;padding:0;display:grid;gap:8px}
+  ol.seq li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px 10px 46px;position:relative;margin:0}
+  ol.seq li::before{content:counter(s);position:absolute;left:14px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#111;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+  table td.num{font-variant-numeric:tabular-nums}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  #panel-lighting table{margin-top:6px}
+  #panel-lighting .modes{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
   @media print{
     nav{display:none}
     html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -101,7 +133,7 @@
 <header>
   <div class="eyebrow">Miss Fish Studios · Bali</div>
   <h1>Studio Design Plan</h1>
-  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v4</span></div>
+  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v5</span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="sound">Sound Design</button>
     <button class="tab" role="tab" data-tab="lighting">Lighting Design</button>
@@ -311,16 +343,543 @@
 </div><!-- /panel-sound -->
 
 <div class="panel" id="panel-lighting" role="tabpanel">
-  <div class="soon">
-    <div class="eyebrow">Lighting Design</div>
-    <h2 class="soon-h">Coming soon</h2>
-    <p>Addressable RGB+WW behind the floated acoustic panels, ceiling fixtures, WLED control and audio-reactive scenes — plan in progress.</p>
+  <div class="viewbar">
+    <p class="lead">176 m addressable LED · 22 floated panels · 18 ceiling fixtures · one app</p>
+    <div class="seg" role="group" aria-label="Viewing mode">
+      <button class="seg-btn" data-view="basic">Basic</button>
+      <button class="seg-btn" data-view="advanced">Advanced</button>
+    </div>
   </div>
+  <p class="viewhint basic-only">Client overview. Switch to <b>Advanced</b> for the full install specification.</p>
+  <p class="viewhint adv-only">Full install specification for the lighting team. Everything from the Basic view, plus every spec, table and open item.</p>
+
+  <!-- ================= BASIC (also shown in Advanced) ================= -->
+  <section id="l-overview">
+    <h2><span class="n">01</span> Overview</h2>
+    <p>Miss Fish Studios becomes one addressable light instrument. Every floated acoustic panel glows from behind, the ceiling fixtures follow the same frames, and the room switches between studio, cinema, greenroom and party from one app with a live 3D model of the space.</p>
+    <div class="stats">
+      <div class="stat"><div class="sv">176 m</div><div class="sk">RGB + tunable-white LED</div></div>
+      <div class="stat"><div class="sv">22</div><div class="sk">floated panels, each its own zone</div></div>
+      <div class="stat"><div class="sv">18</div><div class="sk">ceiling fixtures</div></div>
+      <div class="stat"><div class="sv">2,469</div><div class="sk">individually addressable pixels</div></div>
+      <div class="stat"><div class="sv">60 fps</div><div class="sk">refresh, &lt;40 ms audio-to-light</div></div>
+      <div class="stat"><div class="sv">~7 wks</div><div class="sk">from approval to handover</div></div>
+    </div>
+  </section>
+
+  <section id="l-packages">
+    <h2><span class="n">02</span> Packages &amp; investment</h2>
+    <div class="grid2">
+      <div class="pkg">
+        <div class="k">Package A · Value</div>
+        <div class="price-big">≈ $6,600</div>
+        <div class="d">≈ Rp 115 juta</div>
+        <ul>
+          <li>WS2805 COB RGBCCT strip, CRI &gt;90</li>
+          <li>QuinLED Dig-Octa controllers</li>
+          <li>One power supply per panel, fan-assisted</li>
+          <li>Wi-Fi smart bulbs in the ceiling</li>
+        </ul>
+      </div>
+      <div class="pkg pro">
+        <div class="k">Package B · Pro</div>
+        <div class="price-big">≈ $11,500</div>
+        <div class="d">≈ Rp 202 juta</div>
+        <ul>
+          <li>Same WS2805 COB RGBCCT strip</li>
+          <li>Advatek PixLite Mk3, hardware sync, 5-yr warranty</li>
+          <li>One supply per two panels, fanless and sealed</li>
+          <li>Hardwired 24 V spots on DMX</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note"><b>Recommendation:</b> Package A with the Tier B ceiling spots (about +$1,100 including an Art-Net-to-DMX node). Best value, and the downlights stay frame-accurate with the panels. Package B suits a client who wants commercial-grade hardware and warranty throughout.</p>
+    <h3>Where the money goes (USD)</h3>
+    <div class="chartbox"><svg id="chart-cost" role="img" aria-label="Cost by category, Package A vs B"></svg>
+      <div class="legend"><span><i class="dot" style="background:#5ec8e5"></i>Package A</span><span><i class="dot" style="background:#f2c230"></i>Package B</span></div>
+    </div>
+    <p class="small">Hardware only. Planning rate Rp 17.500 / USD, prices exclude PPN; ≈ items pending quotes.</p>
+  </section>
+
+  <section id="l-modes">
+    <h2><span class="n">03</span> Lighting modes</h2>
+    <div class="modes">
+      <div class="mode"><h4>Studio</h4><div class="chain">Staff · visiting producers</div><p>Calm tunable-white work light, with optional tempo-locked reaction to the Ableton session.</p></div>
+      <div class="mode cinema"><h4>Gaming and Cinema</h4><div class="chain">Staff · guests</div><p>Lights dim after the projector turns on, the screen lowers and the desk monitor moves out of the way.</p></div>
+      <div class="mode listen"><h4>Greenroom</h4><div class="chain">Artists · guests</div><p>Reacts live to the club feed from the DJ booth downstairs.</p></div>
+      <div class="mode club"><h4>Party</h4><div class="chain">Anyone with access</div><p>Reacts to room audio or a line input.</p></div>
+      <div class="mode"><h4>Show / content</h4><div class="chain">Sean</div><p>Video content mapped across the room in 3D.</p></div>
+    </div>
+  </section>
+
+  <section id="l-system">
+    <h2><span class="n">04</span> How it works</h2>
+    <p>A dedicated Mac mini in the entrance cabinet runs everything. Phones, tablets and computers are only remotes and previews, so the room keeps running when every device is closed.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif" role="img" aria-label="Lighting system architecture">
+        <defs>
+          <marker id="lb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5ec8e5"/></marker>
+          <marker id="lg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6fd08c"/></marker>
+          <marker id="ly" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f2c230"/></marker>
+          <style>
+            .lbx{fill:#1b1f26;stroke:#3a414c;stroke-width:1.2}.lhub{fill:#241f0e;stroke:#f2c230;stroke-width:1.6}.lctl{fill:#10211a;stroke:#6fd08c;stroke-width:1.2}
+            .lt{fill:#e6e8eb;font-size:14px;font-weight:600}.ls{fill:#9aa3ad;font-size:11.5px}.ll{fill:#9aa3ad;font-size:11px}
+            .lsig{stroke:#5ec8e5;stroke-width:1.5;fill:none}.lctr{stroke:#6fd08c;stroke-width:1.4;fill:none;stroke-dasharray:4 4}.lpx{stroke:#f2c230;stroke-width:1.6;fill:none}
+          </style>
+        </defs>
+        <path class="lsig" d="M200,62 L370,130" marker-end="url(#lb)"/><text x="232" y="86" class="ll">audio</text>
+        <path class="lsig" d="M200,198 L370,160" marker-end="url(#lb)"/><text x="232" y="194" class="ll">tempo</text>
+        <path class="lpx" d="M550,128 L640,62" marker-end="url(#ly)"/><text x="604" y="112" class="ll">sACN, wired LAN</text>
+        <path class="lpx" d="M810,48 L840,48" marker-end="url(#ly)"/>
+        <path class="lsig" d="M550,145 L640,145" marker-end="url(#lb)" marker-start="url(#lb)"/><text x="560" y="138" class="ll">WebSocket</text>
+        <path class="lctr" d="M550,162 L640,228" marker-end="url(#lg)" marker-start="url(#lg)"/>
+        <path class="lctr" d="M810,240 L840,240" marker-end="url(#lg)" marker-start="url(#lg)"/>
+
+        <rect x="30" y="34" width="170" height="56" rx="8" class="lbx"/><text x="115" y="58" class="lt" text-anchor="middle">Audio sources</text><text x="115" y="76" class="ls" text-anchor="middle">DAW · DJM-V10 · room mic</text>
+        <rect x="30" y="172" width="170" height="56" rx="8" class="lbx"/><text x="115" y="196" class="lt" text-anchor="middle">Ableton Link / MIDI</text><text x="115" y="214" class="ls" text-anchor="middle">session tempo</text>
+        <rect x="370" y="112" width="180" height="70" rx="8" class="lhub"/><text x="460" y="141" class="lt" text-anchor="middle">Mac mini server</text><text x="460" y="160" class="ls" text-anchor="middle">engine · app · analyser</text>
+        <rect x="640" y="22" width="170" height="52" rx="8" class="lbx"/><text x="725" y="45" class="lt" text-anchor="middle">Pixel controllers</text><text x="725" y="62" class="ls" text-anchor="middle">one output per panel</text>
+        <rect x="840" y="22" width="150" height="52" rx="8" class="lbx"/><text x="915" y="45" class="lt" text-anchor="middle">22 panels</text><text x="915" y="62" class="ls" text-anchor="middle">+ 18 fixtures</text>
+        <rect x="640" y="120" width="170" height="52" rx="8" class="lbx"/><text x="725" y="143" class="lt" text-anchor="middle">Client app</text><text x="725" y="160" class="ls" text-anchor="middle">iPad · phone · Mac · PC</text>
+        <rect x="640" y="212" width="170" height="56" rx="8" class="lctl"/><text x="725" y="236" class="lt" text-anchor="middle">MFS Control Center</text><text x="725" y="254" class="ls" text-anchor="middle">Home Assistant</text>
+        <rect x="840" y="212" width="150" height="56" rx="8" class="lbx"/><text x="915" y="236" class="lt" text-anchor="middle">AV &amp; room</text><text x="915" y="254" class="ls" text-anchor="middle">AVA15 · projector · screen</text>
+      </svg>
+    </div>
+  </section>
+
+  <section id="l-power">
+    <h2><span class="n">05</span> Power at a glance</h2>
+    <p>Worst-case LED load is 4.6 kW. Software caps output at 70%, so the realistic ceiling is 3.2 kW, and typical scenes run under 1.2 kW.</p>
+    <div class="chartbox"><svg id="chart-power" role="img" aria-label="LED power by scenario"></svg></div>
+  </section>
+
+  <section id="l-schedule">
+    <h2><span class="n">06</span> Schedule</h2>
+    <p>About 7 weeks from approval. The main risk is shipping time for the strip and controllers.</p>
+    <div class="chartbox"><svg id="chart-gantt" role="img" aria-label="Project schedule by week"></svg></div>
+  </section>
+
+  <!-- ================= ADVANCED ONLY ================= -->
+  <div class="adv-only">
+
+  <section id="l-design">
+    <h2><span class="n">07</span> Design intent &amp; room</h2>
+    <ul>
+      <li><b>Panels:</b> 22 floated multiplek acoustic panels on walls and ceiling, already fabricated.</li>
+      <li><b>LED channel:</b> a 15 mm ridge on the back/LED plywood layer, inset 100 mm from the visible faces. Strip mounts on the ridge and washes the wall or ceiling behind each panel.</li>
+      <li><b>Strip length:</b> 176.35 m total across 22 panels, about 8.0 m per panel.</li>
+      <li><b>Ceiling fixtures:</b> 18 downlights, not yet purchased.</li>
+      <li><b>Equipment enclosure:</b> a small cabinet outside the room entrance holds power supplies, pixel controllers, UPS and network gear, so no fans or switch-mode noise sit inside the tracking room.</li>
+    </ul>
+    <h3>System components</h3>
+    <table>
+      <tr><th>Component</th><th>Role</th><th>Location</th></tr>
+      <tr><td>Mac mini (dedicated)</td><td>Effect engine, audio analysis, web app host, user accounts</td><td>Entrance enclosure</td></tr>
+      <tr><td>Pixel controllers</td><td>Convert network data (sACN) to LED data, one output per panel</td><td>Entrance enclosure</td></tr>
+      <tr><td>24 V power supplies</td><td>One per panel (Tier A) or one per two panels (Tier B)</td><td>Entrance enclosure</td></tr>
+      <tr><td>Lighting network switch</td><td>Isolated wired network for lighting data</td><td>Entrance enclosure</td></tr>
+      <tr><td>UPS</td><td>Keeps server, controllers and switch alive through power drops</td><td>Entrance enclosure</td></tr>
+      <tr><td>MFS Control Center (Home Assistant)</td><td>Bridge to Apple Home/Siri, projector, screen, monitor actuator, AVA15</td><td>Entrance enclosure</td></tr>
+      <tr><td>Client app</td><td>Scene control, 3D preview, audio mode selection, per-user profiles</td><td>Any device on the studio network, or remote via VPN</td></tr>
+    </table>
+  </section>
+
+  <section id="l-strip">
+    <h2><span class="n">08</span> LED strip specification</h2>
+    <p><b>Recommended: 24 V WS2805 FCOB RGBCCT strip (Tier B).</b> Dot-free wash from 100 mm away, CRI &gt;90 whites, and a backup data line so one failed pixel doesn't kill a panel. All three tiers use the WS2805 chip, 24 V, with dual data lines. The chip is 8-bit, so very slow fades near black can show small steps; the software applies dithering to reduce this.</p>
+    <table>
+      <tr><th></th><th>Tier A · Value</th><th>Tier B · Recommended</th><th>Tier C · Premium</th></tr>
+      <tr><td>Product</td><td>BTF-Lighting WS2805 84 LED/m (SMD 5050)</td><td>SuperLightingLED FCOB-24V-ARGBCCT-W15</td><td>Same strip as Tier B, factory cut to each panel's length with connectors pre-fitted</td></tr>
+      <tr><td>LED type</td><td>84 SMD LEDs/m</td><td>840 COB chips/m, continuous line</td><td>840 COB chips/m</td></tr>
+      <tr><td>Pixels</td><td>12 per metre, cut every 82.7 mm</td><td>14 per metre, cut every 71.42 mm</td><td>14 per metre</td></tr>
+      <tr><td>Power</td><td>23 W/m max</td><td>26 W/m max</td><td>26 W/m max</td></tr>
+      <tr><td>White</td><td>3000–6500 K</td><td>2700–6500 K, CRI &gt;90</td><td>2700–6500 K, CRI &gt;90</td></tr>
+      <tr><td>Rated output</td><td>Not published</td><td>Warm 1342 lm/m, cool 1296 lm/m, green 2010 lm/m</td><td>Same as B</td></tr>
+      <tr><td>Price per 5 m roll</td><td class="num">$33.99</td><td class="num">$40.16 at 10–49 rolls</td><td>Factory quote required</td></tr>
+      <tr><td>Pros</td><td>Lowest cost</td><td>Smooth wash, highest white quality, best brightness</td><td>Least on-site soldering, fastest install, fewest failure points</td></tr>
+      <tr><td>Cons</td><td>Visible hot-spots at 100 mm, lower CRI</td><td>Cut ends must be soldered on site</td><td>Needs exact per-panel lengths before ordering, longer lead time</td></tr>
+    </table>
+    <p><b>Quantity:</b> 176.35 m + 10% spares = 194 m = 39 rolls of 5 m.</p>
+    <p class="note"><b>Before the bulk order:</b> buy one roll each of Tier A and Tier B, install on one panel, and compare by eye and lux meter. Supplier lumen figures are unverified.</p>
+  </section>
+
+  <section id="l-pixels">
+    <h2><span class="n">09</span> Pixel map, power budget &amp; heat</h2>
+    <h3>Pixel map (Tier B strip)</h3>
+    <table>
+      <tr><th>Item</th><th>Value</th></tr>
+      <tr><td>Strip length</td><td>176.35 m (8.02 m average per panel)</td></tr>
+      <tr><td>Pixels</td><td>2,469 (≈112 per panel)</td></tr>
+      <tr><td>Channels per pixel</td><td>5 (red, green, blue, warm white, cool white)</td></tr>
+      <tr><td>Total channels</td><td>12,345</td></tr>
+      <tr><td>Controller outputs used</td><td>22 (one per panel, ≈112 pixels each)</td></tr>
+      <tr><td>Network universes (sACN)</td><td>44 (2 per output)</td></tr>
+      <tr><td>Achievable refresh</td><td>60 frames/s (data time per output ≈6 ms)</td></tr>
+    </table>
+    <h3>Electrical and heat load</h3>
+    <table>
+      <tr><th>Scenario</th><th>LED power</th><th>Mains draw at 230 V</th><th>Heat into room</th></tr>
+      <tr><td>All channels 100% (theoretical)</td><td class="num">4,585 W</td><td class="num">21.0 A</td><td>15,645 BTU/h (1.30 tons)</td></tr>
+      <tr><td>Software cap 70% (maximum allowed)</td><td class="num">3,210 W</td><td class="num">14.7 A</td><td>10,952 BTU/h (0.91 tons)</td></tr>
+      <tr><td>Bright white work light (≈40%)</td><td class="num">1,834 W</td><td class="num">8.4 A</td><td>6,258 BTU/h</td></tr>
+      <tr><td>Typical scene / audio-reactive (≈25%)</td><td class="num">1,146 W</td><td class="num">5.2 A</td><td>3,911 BTU/h</td></tr>
+      <tr><td>Ceiling fixtures, 18 at full</td><td class="num">≈360 W</td><td class="num">1.6 A</td><td>≈1,228 BTU/h</td></tr>
+    </table>
+    <p class="small">Mains draw assumes 95% power-supply efficiency. PSU losses (≈170 W at the 70% cap) stay in the entrance enclosure, not the room. Heat figures treat all LED power as room heat, the conservative case.</p>
+    <p class="note"><b>Power-on inrush:</b> each 600 W supply draws a 70 A cold-start pulse at 230 V (Mean Well HLG-600H-24A spec). Eleven switching on together can trip a standard breaker, so supplies are split across two breakers and powered up in stages.</p>
+  </section>
+
+  <section id="l-controllers">
+    <h2><span class="n">10</span> Pixel controllers</h2>
+    <p><b>Recommended: four QuinLED Dig-Octa controllers (Tier A), about $270 including a spare.</b> The Advatek PixLite (Tier B) is the choice for commercial-grade hardware with hardware sync and a 5-year warranty. Each of the 22 panels has its own output, so 22 outputs are needed.</p>
+    <table>
+      <tr><th></th><th>Tier A · QuinLED Dig-Octa ×3</th><th>Tier B · Advatek PixLite E16-S Mk3 ×2</th></tr>
+      <tr><td>Hardware</td><td>Brainboard-32-8L + Power-7 powerboard, ESP32, wired Ethernet</td><td>16-output commercial controller, 96 universes each</td></tr>
+      <tr><td>Outputs</td><td>24 (22 used, 2 spare)</td><td>32 (22 used, 10 spare)</td></tr>
+      <tr><td>WS2805 support</td><td>Yes</td><td>Yes</td></tr>
+      <tr><td>Frame sync across the room</td><td>Software only; boards can drift by one frame</td><td>Hardware sync (sACN-Sync / Art-Sync)</td></tr>
+      <tr><td>Ceiling fixture output</td><td>Needs a separate Art-Net-to-DMX node or pixel decoders</td><td>Built-in DMX512 aux port</td></tr>
+      <tr><td>Standalone fallback</td><td>Runs WLED presets if the server is down</td><td>SHOWTime playback from microSD</td></tr>
+      <tr><td>Humidity protection</td><td>Uncoated; brush-on conformal coating on site</td><td>Factory conformal coating option</td></tr>
+      <tr><td>Warranty</td><td>Hobbyist / prosumer</td><td>5 years, commercial certifications</td></tr>
+      <tr><td>Unit price</td><td class="num">$32.50 brainboard + $34.99 powerboard = $67.49</td><td class="num">$1,209 coated</td></tr>
+      <tr><td>Units incl. spare</td><td>4 (1 spare)</td><td>2 PixLite + 1 Dig-Octa kept as emergency backup</td></tr>
+      <tr><td>Subtotal</td><td class="num">≈ $270</td><td class="num">≈ $2,486</td></tr>
+      <tr><td>Pros</td><td>Very low cost, cheap spares, open WLED ecosystem</td><td>Pro reliability, fewer devices, DMX built in</td></tr>
+      <tr><td>Cons</td><td>Three devices to manage, no hardware sync</td><td>9× the cost</td></tr>
+    </table>
+    <p class="small">In both tiers the controllers carry data only. Strip power comes straight from the 24 V supplies, so no LED current runs through controller fuses.</p>
+  </section>
+
+  <section id="l-powerdist">
+    <h2><span class="n">11</span> Power distribution, enclosure &amp; UPS</h2>
+    <p>All 24 V supplies, controllers, the server and network gear sit in one ventilated wall cabinet outside the room entrance, fed from the dedicated lighting circuit. The UPS carries only the control electronics.</p>
+    <h3>24 V power supplies</h3>
+    <table>
+      <tr><th></th><th>Tier A · One supply per panel</th><th>Tier B · One supply per two panels</th></tr>
+      <tr><td>Model</td><td>Mean Well LRS-350-24, 350 W</td><td>Mean Well HLG-600H-24A, 600 W</td></tr>
+      <tr><td>Quantity incl. 1 spare</td><td>23</td><td>12</td></tr>
+      <tr><td>Load at full output</td><td>60% (208 W per panel)</td><td>70% (417 W per pair)</td></tr>
+      <tr><td>Cooling</td><td>Built-in fan, switches on only when hot</td><td>Fanless, sealed IP65</td></tr>
+      <tr><td>Efficiency</td><td>88%</td><td>95%</td></tr>
+      <tr><td>Warranty</td><td>3 years</td><td>7 years</td></tr>
+      <tr><td>Unit price</td><td class="num">$31.40</td><td class="num">$205.20</td></tr>
+      <tr><td>Subtotal</td><td class="num">≈ $722</td><td class="num">≈ $2,462</td></tr>
+      <tr><td>Pros</td><td>Very low cost; a failure only affects one panel</td><td>Silent, sealed against humidity, less heat in the cabinet</td></tr>
+      <tr><td>Cons</td><td>Open vents need a filtered, ventilated cabinet; fan is audible near the entrance</td><td>3.4× the cost; a failure takes out two panels</td></tr>
+    </table>
+    <h3>Cabinet contents</h3>
+    <ul>
+      <li>Surge protection device on the incoming supply (Bali lightning and grid spikes).</li>
+      <li>Two C-curve 16 A breakers, each feeding half of the 24 V supplies, so power-on inrush is split.</li>
+      <li>Two contactors controlled by MFS Control Center. LED supplies switch fully off when the room is empty and power up in two stages when someone arrives.</li>
+      <li>One 6 A breaker for the UPS branch.</li>
+      <li>UPS, 1000 VA line-interactive, pure sine wave. Carries the Mac mini, controllers, network switch and Home Assistant host (≈100 W) for about 30 minutes. LED supplies are not on the UPS.</li>
+      <li>Managed network switch.</li>
+      <li>DIN rail, terminal blocks, per-panel output fuses, cable glands and labelling.</li>
+    </ul>
+    <p class="note"><b>Circuit sizing:</b> the 70% software cap draws up to 14.7 A. One 32 A dedicated circuit, or two 16 A circuits, covers LEDs, ceiling fixtures and the cabinet. The electrician should confirm the building's PLN supply has capacity for up to 3.5 kW of extra load.</p>
+  </section>
+
+  <section id="l-wiring">
+    <h2><span class="n">12</span> Panel wiring, power injection &amp; quick-disconnect</h2>
+    <p>Every panel is a self-contained unit with one locking connector: unplug it and the panel lifts off the wall or ceiling, and every other panel keeps working.</p>
+    <h3>Design rules</h3>
+    <ul>
+      <li><b>One home run per panel.</b> Each panel gets its own power cable and its own controller data output from the cabinet. No panel is chained through another.</li>
+      <li><b>Power at both ends.</b> Each strip is a closed loop whose start and end meet at the same point. Both ends are fed from the connector, which halves voltage drop around the loop. Any loop longer than 10 m gets a third feed at its midpoint, run along the ridge.</li>
+      <li><b>Data with backup.</b> Data enters at the loop start. WS2805's backup input is wired per the chip datasheet, so a single failed pixel doesn't blank the rest of the panel.</li>
+    </ul>
+    <h3>Connector: Weipu SP21, 5-pin, IP68, screw-locking</h3>
+    <table>
+      <tr><th>Pin</th><th>Function</th><th>Rating</th></tr>
+      <tr><td>1</td><td>+24 V</td><td>30 A per contact</td></tr>
+      <tr><td>2</td><td>0 V (ground)</td><td>30 A</td></tr>
+      <tr><td>3</td><td>Data in</td><td>Signal</td></tr>
+      <tr><td>4</td><td>Backup data in</td><td>Signal</td></tr>
+      <tr><td>5</td><td>Spare (future sensor or midpoint feed sense)</td><td>—</td></tr>
+    </table>
+    <p class="small">A panel draws at most 8.7 A, so the connector runs under 30% of its rating. Panel side: a short pigtail (≈300 mm) from the strip. Building side: a fixed socket on the home-run cable at the panel's mounting point.</p>
+    <h3>Cables per panel</h3>
+    <table>
+      <tr><th>Run length (cabinet to panel)</th><th>Power cable</th><th>Voltage drop at 8.7 A</th></tr>
+      <tr><td>Up to 12 m</td><td>2 × 4 mm²</td><td>≤1.2 V (5%)</td></tr>
+      <tr><td>12–20 m</td><td>2 × 6 mm²</td><td>≤1.0 V (4%)</td></tr>
+    </table>
+    <p class="small">Data runs on one Cat6 per panel: one twisted pair for data, one for backup data, each paired with ground. Supplies are trimmed to about 24.8 V to offset cable drop. Data runs over 10 m get a differential transmitter/receiver pair (QuinLED Diff-Solo or equivalent). Each panel is bench-tested before it is hung.</p>
+  </section>
+
+  <section id="l-ceiling">
+    <h2><span class="n">13</span> Ceiling fixtures (18)</h2>
+    <p><b>Recommended: hardwired 24 V RGBCCT spots on DMX (Tier B)</b>, so the downlights sync frame-accurately with the panels. Wi-Fi bulbs (Tier A) are the low-cost fallback. The 18 cans have not been bought yet, so Tier B can still change the fitting. Tier B prices are estimates pending a supplier quote.</p>
+    <table>
+      <tr><th></th><th>Tier A · WLED smart bulbs</th><th>Tier B · 24 V RGBCCT spots on DMX</th></tr>
+      <tr><td>Fixture</td><td>Athom 15 W RGBCCT E27, 1400 lm, in the planned 5-inch E27 pendant cans</td><td>24 V RGBCCT COB spot insert sized for a ≤120 mm can, one MiBoxer D5-CX 5-channel DMX decoder each</td></tr>
+      <tr><td>Control path</td><td>Wi-Fi, real-time data from the server</td><td>Wired DMX from the PixLite aux port (Tier B controllers) or an Art-Net-to-DMX node (Tier A controllers)</td></tr>
+      <tr><td>Sync with panels</td><td>Approximate; Wi-Fi adds variable delay</td><td>Frame-accurate</td></tr>
+      <tr><td>Brightness</td><td>1400 lm white; saturated colours much lower</td><td>Depends on chosen spot; 12–20 W class</td></tr>
+      <tr><td>Wiring</td><td>230 V to each can (as planned)</td><td>24 V + DMX from cabinet; 230 V not needed at the ceiling</td></tr>
+      <tr><td>MFS Control Center</td><td>Native WLED integration</td><td>Through the lighting server</td></tr>
+      <tr><td>Quantity incl. 1 spare</td><td>19 bulbs</td><td>19 spots + 19 decoders</td></tr>
+      <tr><td>Estimated cost</td><td class="num">≈ $285 (≈$15 per bulb)</td><td class="num">≈ $1,250 (spot ≈$35, decoder ≈$30, plus DMX cable)</td></tr>
+      <tr><td>Pros</td><td>Cheap, simple, uses planned fittings</td><td>Rock-solid timing, no Wi-Fi, same 24 V ecosystem</td></tr>
+      <tr><td>Cons</td><td>Wi-Fi lag; bulb firmware forbids running RGB and white together at full</td><td>More wiring and cost; spot model still to be chosen</td></tr>
+    </table>
+  </section>
+
+  <section id="l-app">
+    <h2><span class="n">14</span> Control app</h2>
+    <p>A custom web app, installable on iPad, iPhone, Android, Mac and Windows, controls the whole room and shows a live 3D model of it lit exactly as the real room is.</p>
+    <h3>Core features</h3>
+    <ul>
+      <li><b>Live 3D room preview.</b> The Rhino room model with every LED shown and a soft wall wash. The preview shows the actual frame sent to the lights, not a simulation.</li>
+      <li><b>Scenes and presets.</b> Save, name and recall looks. Each user has their own favourites.</li>
+      <li><b>Layered effects.</b> Stack effects like a DAW mixer: generative patterns, solid colour and white, video content, and audio-reactive layers. Each layer can target zones (left wall, ceiling, individual panels).</li>
+      <li><b>Video mapping.</b> Video plays across the room in 3D: projected flat, wrapped around the room or unwrapped onto the walls.</li>
+      <li><b>Mode switch.</b> Studio, Gaming and Cinema, Greenroom and Party in one tap.</li>
+      <li><b>Master safety.</b> Global brightness cap (70%), power limiter and flash-rate limiter.</li>
+      <li><b>Works without the app.</b> The server runs the lights on its own; phones and tablets are remotes.</li>
+      <li><b>Apple Home and Siri.</b> Scenes are exposed through MFS Control Center, so the iOS Home app, widgets and Siri can trigger them.</li>
+      <li><b>Remote access.</b> Secure VPN (Tailscale) for off-site checks and updates.</li>
+    </ul>
+    <h3>Users and permissions</h3>
+    <table>
+      <tr><th>Role</th><th>Who</th><th>Can do</th></tr>
+      <tr><td>Admin</td><td>Sean, MFS team</td><td>Everything: edit effects, zones, mapping, users, power cap</td></tr>
+      <tr><td>Staff</td><td>Studio staff</td><td>Run and save scenes, switch modes, set audio source</td></tr>
+      <tr><td>Artist</td><td>Visiting producers</td><td>Own profile and favourites, run scenes, adjust brightness and colour</td></tr>
+      <tr><td>Guest</td><td>Greenroom guests</td><td>Locked panel: a few moods and a brightness slider; flash limiter always on</td></tr>
+    </table>
+    <p class="small">Each person logs in once per device; guests use a shared guest login or a QR code.</p>
+    <h3>Technology</h3>
+    <ul>
+      <li><b>App:</b> React, TypeScript and Three.js, served from the Mac mini as an installable web app. No app store needed.</li>
+      <li><b>Engine:</b> Node/TypeScript, 60 frames per second, sACN output with sync.</li>
+      <li><b>Room model:</b> GLB exported from Rhino (see Rhino prep).</li>
+    </ul>
+  </section>
+
+  <section id="l-audio">
+    <h2><span class="n">15</span> Audio-reactive modes</h2>
+    <p>The lights follow three audio sources plus tempo sync from Ableton, chosen from the app. The server analyses levels, frequency bands, kicks and snares, and BPM, and every effect can react to it.</p>
+    <table>
+      <tr><th>Source</th><th>Used for</th><th>How it connects</th><th>Tempo</th></tr>
+      <tr><td>Studio mix</td><td>Producers working in Ableton (MacBooks) or the Windows workstation</td><td>Spare balanced line-out pair on the studio interface, run to the lighting interface in the cabinet</td><td>Ableton Link over the studio network, exact to the beat</td></tr>
+      <tr><td>Club feed</td><td>Greenroom mode</td><td>Balanced line from the club, through an isolation transformer</td><td>Detected from audio; optionally MIDI clock from the mixer (to be tested)</td></tr>
+      <tr><td>Room mic</td><td>Party mode with no line feed</td><td>USB measurement mic in the room</td><td>Detected from audio</td></tr>
+    </table>
+    <h3>Club feed from the DJ booth</h3>
+    <ul>
+      <li>The DJM-V10 has two master outputs (XLR and RCA), a booth output, a REC OUT (RCA), an AES/EBU digital output and a DIN MIDI output.</li>
+      <li><b>Preferred tap:</b> a spare output from the club's own DSP or zone processor. It works no matter which mixer a DJ's rider asks for.</li>
+      <li><b>Fallback tap:</b> the mixer's REC OUT or second master output, re-patched when a different mixer is used.</li>
+      <li>The line runs balanced to the cabinet through an isolation transformer. The club and studio are on different power distribution, and this prevents ground-loop hum.</li>
+      <li>Auto-gain normalises levels across the night.</li>
+    </ul>
+    <h3>Studio mode</h3>
+    <ul>
+      <li>The engineer chooses what the lights hear with a DAW send: the full mix, a drum bus or a dedicated sidechain track.</li>
+      <li>Ableton Link locks animations to the session tempo and bar position, even in quiet passages.</li>
+      <li>MIDI or OSC from Ableton can trigger scenes from clips, so lighting changes land exactly on the drop.</li>
+      <li><b>Latency:</b> audio analysis to light output is under 40 ms, which reads as instant.</li>
+    </ul>
+  </section>
+
+  <section id="l-cinema">
+    <h2><span class="n">16</span> Gaming and Cinema mode &amp; room automation</h2>
+    <p>One tap (or "Hey Siri, cinema mode") runs the sequence through MFS Control Center, which also handles arrival and departure. Exiting runs the same steps in reverse; the monitor must be fully clear before the screen drops, so the two never collide.</p>
+    <ol class="seq">
+      <li>Sub relay to AVA15; A2100i wakes on trigger</li>
+      <li>Screen lowers and projector powers on</li>
+      <li>Dell U5226KW desk monitor lowers out of the way</li>
+      <li>Lighting fades to the cinema scene after the projector is on</li>
+      <li>Full Dolby Atmos surround engages</li>
+    </ol>
+    <h3>Devices and how they are controlled</h3>
+    <table>
+      <tr><th>Device</th><th>Control method</th><th>Hardware</th><th>Est. cost</th></tr>
+      <tr><td>Arcam AVA15</td><td>Network control via MFS Control Center (protocol to be confirmed)</td><td>None</td><td class="num">$0</td></tr>
+      <tr><td>BenQ W4100i projector</td><td>HDMI-CEC from the receiver; Android TV network control as backup; IR blaster as last resort</td><td>IR/RF blaster (Broadlink RM4 Pro class)</td><td class="num">≈ $50</td></tr>
+      <tr><td>Motorized drop-down screen</td><td>Replace its 3-way wall switch with a smart cover relay (up/stop/down). If RF-remote only, the IR/RF blaster learns its codes</td><td>Shelly Plus 2PM (cover mode)</td><td class="num">≈ $30</td></tr>
+      <tr><td>Dell U5226KW monitor move</td><td>Custom: 24 V linear actuator on a hinged VESA plate, built-in end stops and motor-current sensing to stop on obstruction</td><td>ESP32 with ESPHome, motor driver, actuator, bracket</td><td class="num">≈ $150 + fabrication</td></tr>
+      <tr><td>Presence sensing</td><td>mmWave room-presence sensor; wakes the room on arrival and turns it off when empty</td><td>Aqara FP2 class</td><td class="num">≈ $85</td></tr>
+      <tr><td>MFS Control Center host</td><td>Runs all automations and bridges to Apple Home</td><td>Home Assistant Green</td><td class="num">≈ $100</td></tr>
+    </table>
+    <h3>Arrival and departure</h3>
+    <ul>
+      <li><b>Someone enters:</b> LED supplies power up in two stages, then the room fades into the welcome scene for the time of day.</li>
+      <li><b>Room empty for 15 minutes:</b> lights fade out, then the LED supplies switch off at the contactors.</li>
+    </ul>
+  </section>
+
+  <section id="l-rhino">
+    <h2><span class="n">17</span> Rhino prep for pixel mapping</h2>
+    <p>The existing closed strip curves become the pixel map once each one is named, its seam placed at the connector and its direction set to the data flow; a script then writes every pixel's exact XYZ and address.</p>
+    <ol class="items">
+      <li><b>Units and origin.</b> Millimetres. World origin on a physical reference you can measure on site, such as the room corner at finished floor level. +Z up.</li>
+      <li><b>One closed curve per panel</b>, on the strip centreline where the strip actually sits (on the 15 mm ridge, 100 mm behind the face). Layer: <code>LED::Strips</code>.</li>
+      <li><b>Name each curve</b> <code>P01</code> … <code>P22</code>. Walls first, clockwise from the entrance, then ceiling panels from the entrance toward the desk.</li>
+      <li><b>Seam = connector position.</b> Use <code>CrvSeam</code> to put each curve's start exactly where the strip starts and the SP21 connector sits.</li>
+      <li><b>Direction = data flow.</b> Use <code>Dir</code> / <code>Flip</code> so the curve runs the way the strip's arrows point.</li>
+      <li><b>User text on each curve</b> (Properties › Attribute User Text): <code>zone</code> (e.g. wall-left, wall-right, wall-rear, ceiling) and <code>output</code> (controller output number; leave blank and the script assigns them in panel order).</li>
+      <li><b>Wash surfaces.</b> For each panel, the wall or ceiling area it lights, as a surface named <code>P01_wash</code> on layer <code>LED::Wash</code>. The script projects each pixel onto it, so video lands where the light actually falls.</li>
+      <li><b>Preview model.</b> Room shell, panel faces, desk, screen and major furniture on layer <code>Preview</code>, lightweight (under ~200k polygons). Export this layer as <code>.glb</code> for the app.</li>
+    </ol>
+    <h3>What the script outputs</h3>
+    <ul>
+      <li><code>pixelmap.json</code>: per pixel, the XYZ on the strip, XYZ on the wash surface, panel, zone, controller output, universe and channel.</li>
+      <li>A per-panel table of pixel count, strip length, offcut at the last cut mark and maximum watts. This doubles as the strip cutting list and power schedule.</li>
+      <li>If a curve's offcut is large, the strip ends a few centimetres short of the loop; that gap should sit at the connector, hidden behind the panel.</li>
+    </ul>
+  </section>
+
+  <section id="l-bom">
+    <h2><span class="n">18</span> Bill of materials</h2>
+    <p class="small">Planning rate Rp 17.500 per USD. Prices exclude PPN. Items marked ≈ are estimates pending quotes.</p>
+    <table class="price">
+      <tr><th>Item</th><th>Specification</th><th>Package A</th><th>Package B</th></tr>
+      <tr><td>LED strip</td><td>WS2805 FCOB RGBCCT, 39 × 5 m rolls incl. 10% spare</td><td class="num">1,566</td><td class="num">1,566</td></tr>
+      <tr><td>Sample rolls</td><td>1 FCOB + 1 SMD roll for the on-site comparison</td><td class="num">74</td><td class="num">74</td></tr>
+      <tr><td>Pixel controllers</td><td>A: 4 × QuinLED Dig-Octa · B: 2 × PixLite E16-S Mk3 coated + 1 Dig-Octa backup</td><td class="num">270</td><td class="num">2,486</td></tr>
+      <tr><td>24 V power supplies</td><td>A: 23 × Mean Well LRS-350-24 · B: 12 × HLG-600H-24A</td><td class="num">722</td><td class="num">2,462</td></tr>
+      <tr><td>Ceiling fixtures (18 + 1 spare)</td><td>A: WLED E27 bulbs · B: 24 V RGBCCT spots + DMX decoders</td><td class="num">≈285</td><td class="num">≈1,250</td></tr>
+      <tr><td>Panel connectors</td><td>25 × Weipu SP21 5-pin pairs</td><td class="num">≈250</td><td class="num">≈250</td></tr>
+      <tr><td>Cabling &amp; consumables</td><td>≈264 m 2×4 mm² power, ≈264 m Cat6, solder, heat-shrink, fuses</td><td class="num">≈728</td><td class="num">≈728</td></tr>
+      <tr><td>Long data runs</td><td>Differential transmitter/receiver pairs, allowance</td><td class="num">≈250</td><td class="num">≈250</td></tr>
+      <tr><td>Equipment cabinet</td><td>Ventilated cabinet, SPD, breakers, 2 contactors, DIN, terminals</td><td class="num">≈600</td><td class="num">≈600</td></tr>
+      <tr><td>UPS</td><td>1000 VA pure sine, line-interactive</td><td class="num">≈300</td><td class="num">≈300</td></tr>
+      <tr><td>Network switch</td><td>Managed gigabit switch</td><td class="num">≈150</td><td class="num">≈150</td></tr>
+      <tr><td>Lighting server</td><td>Mac mini (dedicated)</td><td class="num">≈599</td><td class="num">≈599</td></tr>
+      <tr><td>Audio input</td><td>2-in audio interface, USB measurement mic, stereo line isolator</td><td class="num">≈390</td><td class="num">≈390</td></tr>
+      <tr><td>Automation</td><td>Home Assistant Green, presence sensor, IR/RF blaster, screen relay, monitor-move kit</td><td class="num">≈415</td><td class="num">≈415</td></tr>
+      <tr class="total"><td>Hardware total (USD)</td><td></td><td class="num">6,599</td><td class="num">11,520</td></tr>
+      <tr class="total"><td>Hardware total (IDR)</td><td></td><td class="num">115.482.500</td><td class="num">201.600.000</td></tr>
+    </table>
+  </section>
+
+  <section id="l-schedtable">
+    <h2><span class="n">19</span> Schedule detail, handover &amp; support</h2>
+    <table>
+      <tr><th>Weeks</th><th>Phase</th><th>Notes</th></tr>
+      <tr><td>1</td><td>Samples, Rhino prep, cutting list, bulk order</td><td>Sample test on one panel decides the strip before the bulk order</td></tr>
+      <tr><td>2–3</td><td>Materials in transit; cabinet build; home-run cables; software on the bench</td><td>Engine and app are built against a test strip while materials ship</td></tr>
+      <tr><td>3–5</td><td>LED installation and panel wiring (2–3 weeks)</td><td>Panels tested one by one as they go up</td></tr>
+      <tr><td>5–7</td><td>Programming, audio, video, cinema mode, users (2–3 weeks)</td><td>Room is usable with basic scenes from the start of this phase</td></tr>
+      <tr><td>7</td><td>Training and handover</td><td></td></tr>
+    </table>
+    <h3>Training, handover &amp; support</h3>
+    <ul>
+      <li>Staff training on the app, modes, user accounts and basic fault-finding.</li>
+      <li>A written operating guide and a one-page quick-start card for the greenroom.</li>
+      <li>On-site spares: 1 pixel controller, 1 power supply, about 18 m of strip, 3 SP21 connectors.</li>
+      <li>Ongoing support, remote monitoring and new content looks are available after handover.</li>
+    </ul>
+  </section>
+
+  <section id="l-open">
+    <h2><span class="n">20</span> Assumptions &amp; open items</h2>
+    <h3>Assumptions</h3>
+    <ul>
+      <li>Exchange rate Rp 17.500 per USD, refreshed at quote date.</li>
+      <li>Prices exclude PPN and are international list prices unless marked as local.</li>
+      <li>Home runs average 12 m per panel from the entrance cabinet.</li>
+      <li>Dedicated circuit to the cabinet is supplied by the Miss Fish GC.</li>
+      <li>Existing AC has capacity for the heat loads in the power budget.</li>
+    </ul>
+    <h3>Open items</h3>
+    <ol class="items">
+      <li>Sample test: FCOB vs SMD strip on one panel, judged by eye and lux meter.</li>
+      <li>Rhino file prepared to the spec above; export pixel map and per-panel lengths.</li>
+      <li>Measure actual home-run lengths from cabinet to each panel.</li>
+      <li>Electrician confirms PLN supply capacity for up to 3.5 kW extra load.</li>
+      <li>Quote from Mean Well's Indonesian distributor.</li>
+      <li>Choose ceiling fixture tier; for Tier B, select a spot that fits the chosen can.</li>
+      <li>Club confirms a line feed from its DSP or zone output, and the cable route from booth to cabinet.</li>
+      <li>Confirm BenQ W4100i control options (RS-232, LAN, CEC) and the screen motor type.</li>
+      <li>Dell U5226KW weight and mount, to size the actuator and bracket.</li>
+    </ol>
+    <h3>Reference sources</h3>
+    <ul class="small">
+      <li>SuperLightingLED WS2805 FCOB strip · BTF-Lighting WS2805 84 LED/m strip</li>
+      <li>QuinLED Dig-Octa system · Advatek PixLite E16-S Mk3 (Digital Ambiance) · Advatek WS2805 protocol support</li>
+      <li>Mean Well HLG-600H-24A (Bravo Electro) · Mean Well LRS-350-24 (Jameco)</li>
+      <li>Weipu SP21 5-pin connector (Conrad) · Pioneer DJM-V10 specifications</li>
+    </ul>
+  </section>
+
+  </div><!-- /adv-only -->
 </div>
 
 <footer>Miss Fish Studios · Acoustic Images · Edit <code>index.html</code> and push to update this page.</footer>
 </div>
 <script>
+  // ---- Lighting charts (inline SVG, no libraries) ----
+  (function(){
+    var NS='http://www.w3.org/2000/svg';
+    function el(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e;}
+    function fmt(n){return '$'+n.toLocaleString('en-US');}
+    // Cost by category, A vs B
+    var cost=[['LED strip + samples',1640,1640],['Pixel controllers',270,2486],['24 V power supplies',722,2462],['Ceiling fixtures',285,1250],
+              ['Connectors, cabling, data',1228,1228],['Cabinet, UPS, switch',1050,1050],['Audio + automation',805,805],['Lighting server',599,599]];
+    var svg=document.getElementById('chart-cost');
+    if(svg){
+      var W=960,L=210,R=70,row=40,top=8,max=2600,H=top+cost.length*row+24;
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);
+      var sx=function(v){return L+(W-L-R)*v/max;};
+      [0,500,1000,1500,2000,2500].forEach(function(t){
+        svg.appendChild(el('line',{x1:sx(t),x2:sx(t),y1:top,y2:H-22,stroke:'#2a2f38'}));
+        svg.appendChild(el('text',{x:sx(t),y:H-6,fill:'#9aa3ad','font-size':11,'text-anchor':'middle'},fmt(t)));
+      });
+      cost.forEach(function(c,i){
+        var y=top+i*row;
+        svg.appendChild(el('text',{x:L-10,y:y+21,fill:'#e6e8eb','font-size':13,'text-anchor':'end'},c[0]));
+        [[c[1],'#5ec8e5',0],[c[2],'#f2c230',15]].forEach(function(b){
+          svg.appendChild(el('rect',{x:L,y:y+4+b[2],width:Math.max(2,sx(b[0])-L),height:12,rx:3,fill:b[1]}));
+          svg.appendChild(el('text',{x:sx(b[0])+6,y:y+14+b[2],fill:'#9aa3ad','font-size':11},fmt(b[0])));
+        });
+      });
+    }
+    // Power by scenario
+    var pw=[['All channels 100% (theoretical)',4585,'21.0 A','#5a6270'],['Software cap 70% (max allowed)',3210,'14.7 A','#f0a35e'],
+            ['Bright white work light (≈40%)',1834,'8.4 A','#f2c230'],['Typical scene / audio-reactive (≈25%)',1146,'5.2 A','#6fd08c'],['Ceiling fixtures, 18 at full',360,'1.6 A','#5ec8e5']];
+    var sp=document.getElementById('chart-power');
+    if(sp){
+      var W2=960,L2=260,R2=150,row2=36,H2=pw.length*row2+28,max2=5000;
+      sp.setAttribute('viewBox','0 0 '+W2+' '+H2);
+      var px=function(v){return L2+(W2-L2-R2)*v/max2;};
+      [0,1000,2000,3000,4000,5000].forEach(function(t){
+        sp.appendChild(el('line',{x1:px(t),x2:px(t),y1:4,y2:H2-22,stroke:'#2a2f38'}));
+        sp.appendChild(el('text',{x:px(t),y:H2-6,fill:'#9aa3ad','font-size':11,'text-anchor':'middle'},(t/1000)+' kW'));
+      });
+      pw.forEach(function(r,i){
+        var y=6+i*row2;
+        sp.appendChild(el('text',{x:L2-10,y:y+17,fill:'#e6e8eb','font-size':13,'text-anchor':'end'},r[0]));
+        sp.appendChild(el('rect',{x:L2,y:y+5,width:px(r[1])-L2,height:16,rx:3,fill:r[3]}));
+        sp.appendChild(el('text',{x:px(r[1])+8,y:y+17,fill:'#e6e8eb','font-size':12},r[1].toLocaleString('en-US')+' W · '+r[2]));
+      });
+      var cx=px(3210);
+      sp.appendChild(el('line',{x1:cx,x2:cx,y1:2,y2:H2-22,stroke:'#f0a35e','stroke-dasharray':'4 4'}));
+    }
+    // Gantt
+    var ph=[['Samples, Rhino prep, cutting list, bulk order',1,1],['Shipping · cabinet build · home runs · software',2,3],
+            ['LED installation and panel wiring',3,5],['Programming, audio, video, cinema mode, users',5,7],['Training and handover',7,7]];
+    var cols=['#5ec8e5','#9aa3ad','#f2c230','#6fd08c','#c38cf2'];
+    var sg=document.getElementById('chart-gantt');
+    if(sg){
+      var W3=960,L3=330,row3=34,top3=26,H3=top3+ph.length*row3+6,wk=(W3-L3-10)/7;
+      sg.setAttribute('viewBox','0 0 '+W3+' '+H3);
+      for(var w=1;w<=7;w++){
+        var x=L3+(w-1)*wk;
+        sg.appendChild(el('rect',{x:x,y:top3-4,width:wk,height:H3-top3,fill:w%2?'#15181d':'#1b1f26'}));
+        sg.appendChild(el('text',{x:x+wk/2,y:14,fill:'#9aa3ad','font-size':11,'text-anchor':'middle'},'Wk '+w));
+      }
+      ph.forEach(function(r,i){
+        var y=top3+i*row3;
+        sg.appendChild(el('text',{x:L3-10,y:y+17,fill:'#e6e8eb','font-size':12.5,'text-anchor':'end'},r[0]));
+        sg.appendChild(el('rect',{x:L3+(r[1]-1)*wk+4,y:y+4,width:(r[2]-r[1]+1)*wk-8,height:18,rx:5,fill:cols[i]}));
+      });
+    }
+  })();
   // Version + update time, rendered in the viewer's local timezone.
   (function(){
     var v=document.querySelector('meta[name="page-version"]').content;
@@ -331,16 +890,32 @@
       document.getElementById('updated').textContent='Updated '+txt;
     }catch(e){}
   })();
-  // Tab switching: #sound (default) or #lighting; section anchors stay in Sound Design.
+  // Tab switching: #sound (default), #lighting (Basic view) or #lighting-advanced.
   (function(){
-    var tabs=document.querySelectorAll('.tab');
+    var tabs=document.querySelectorAll('.tab'), lp=document.getElementById('panel-lighting');
+    var segs=document.querySelectorAll('.seg-btn');
     function show(name){
       if(name!=='lighting') name='sound';
       tabs.forEach(function(t){var on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);});
       document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+name);});
     }
-    tabs.forEach(function(t){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab);window.scrollTo(0,0);});});
-    function fromHash(){var h=location.hash.replace('#','');if(h==='lighting'||h==='sound')show(h);else if(!document.querySelector('.panel.active'))show('sound');}
+    function view(v){
+      lp.classList.toggle('adv',v==='advanced');
+      segs.forEach(function(b){b.classList.toggle('active',b.dataset.view===v);});
+    }
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      var h=t.dataset.tab==='lighting'&&lp.classList.contains('adv')?'lighting-advanced':t.dataset.tab;
+      history.replaceState(null,'','#'+h);show(t.dataset.tab);window.scrollTo(0,0);});});
+    segs.forEach(function(b){b.addEventListener('click',function(){
+      view(b.dataset.view);history.replaceState(null,'','#'+(b.dataset.view==='advanced'?'lighting-advanced':'lighting'));});});
+    function fromHash(){
+      var h=location.hash.replace('#','');
+      if(h==='lighting-advanced'){show('lighting');view('advanced');}
+      else if(h==='lighting'){show('lighting');view('basic');}
+      else if(h==='sound')show('sound');
+      else if(!document.querySelector('.panel.active'))show('sound');
+      if(!lp.classList.contains('adv')&&!document.querySelector('.seg-btn.active'))view('basic');
+    }
     window.addEventListener('hashchange',fromHash);
     fromHash();
   })();
