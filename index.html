@@ -4,7 +4,7 @@
   Title:       Miss Fish Studios – Sound & Lighting Design Plan
   Description: Single-file, dark-mode team reference page for the Miss Fish
                Studios (Bali) studio / cinema room audio system. Covers the
-               Two tabs: Sound Design (equipment + pricing, wiring
+               Two tabs: Sound Design (summary, equipment + pricing, wiring
                diagram (inline SVG), AVA15
                7.1.4 channel map, operating modes (Studio / Listen / Cinema),
                control and automation plan, open items) and Lighting
@@ -106,13 +106,25 @@
 <div class="panel" id="panel-sound" role="tabpanel">
   <p class="lead">Receiver: <b>Arcam Radia AVA15</b> · Layout: <b>7.1.4</b> · Rear overheads on an Emotiva BasX A2+</p>
   <nav>
-    <a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
+    <a href="#summary">Summary</a><a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
     <a href="#channels">Channel map</a><a href="#modes">Modes</a><a href="#control">Control</a><a href="#open">Open items</a>
   </nav>
 
 
+<section id="summary">
+  <h2><span class="n">01</span> Summary</h2>
+  <div class="grid">
+    <div class="card"><div class="k">Receiver</div><div class="v">Arcam Radia AVA15</div><div class="d">9 amp channels, 12 channels of processing, Dirac Live. Replaces the Marantz Cinema 40.</div></div>
+    <div class="card"><div class="k">Layout</div><div class="v">7.1.4</div><div class="d">AVA15 powers L/C/R, four surrounds and the top front Focals. The top rear Focals run from the pre-outs.</div></div>
+    <div class="card"><div class="k">Height amp</div><div class="v">Emotiva BasX A2+</div><div class="d">2-channel Class A/B, rack-mounted (230 V version), switched on and off by the AVA15's 12 V trigger.</div></div>
+    <div class="card"><div class="k">Studio vs room</div><div class="v">Two separate systems</div><div class="d">Neumann KH310 II run from the Apollo x8. Room speakers run from the AVA15. The JL E112 sub is shared through a relay switch.</div></div>
+    <div class="card"><div class="k">Control</div><div class="v">Home Assistant hub</div><div class="d">ESP32 sub relay + WLED lighting + AVA15, driven from one custom web/iPad dashboard.</div></div>
+    <div class="card"><div class="k">Atmos film mixing</div><div class="v">Nice-to-have, not in scope</div><div class="d">Leave spare conduit to every speaker location so a discrete mixing path can be added later.</div></div>
+  </div>
+</section>
+
 <section id="equipment">
-  <h2><span class="n">01</span> Equipment</h2>
+  <h2><span class="n">02</span> Equipment</h2>
   <div class="grid">
     <div class="card">
       <h3 style="margin-top:0">Room / cinema</h3>
@@ -155,7 +167,7 @@
 </section>
 
 <section id="diagram">
-  <h2><span class="n">02</span> System diagram</h2>
+  <h2><span class="n">03</span> System diagram</h2>
   <div class="diagram">
   <svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif" role="img" aria-label="Wiring diagram">
     <defs>
@@ -234,7 +246,7 @@
 </section>
 
 <section id="channels">
-  <h2><span class="n">03</span> AVA15 channel map · 7.1.4</h2>
+  <h2><span class="n">04</span> AVA15 channel map · 7.1.4</h2>
   <table>
     <tr><th>AVA15 output</th><th>Speaker</th><th>Notes</th></tr>
     <tr><td>Front L / C / R</td><td>KEF R6 Meta ×3</td><td>80 Hz crossover</td></tr>
@@ -249,7 +261,7 @@
 </section>
 
 <section id="modes">
-  <h2><span class="n">04</span> Operating modes</h2>
+  <h2><span class="n">05</span> Operating modes</h2>
   <div class="modes">
     <div class="mode">
       <h4>Studio</h4>
@@ -271,7 +283,7 @@
 </section>
 
 <section id="control">
-  <h2><span class="n">05</span> Control &amp; automation</h2>
+  <h2><span class="n">06</span> Control &amp; automation</h2>
   <div class="grid">
     <div class="card"><div class="k">Hub</div><div class="v">Home Assistant</div><div class="d">The custom web/iPad dashboard sits on top. Each mode is a scene, so audio, sub, projector and lighting change together.</div></div>
     <div class="card"><div class="k">AVA15</div><div class="v">IP / RS-232 (to confirm)</div><div class="d">Expected from earlier Arcam models and community HA integrations. <b>Get the AVA15 custom-install notes from Audio Centre before buying.</b></div></div>
@@ -283,7 +295,7 @@
 </section>
 
 <section id="open">
-  <h2><span class="n">06</span> Open items</h2>
+  <h2><span class="n">07</span> Open items</h2>
   <ol class="items">
     <li>Confirm the AVA15 control protocol (IP / RS-232) — ask Audio Centre for the custom-install notes.</li>
     <li>Confirm Neumann KH310 II network mute control.</li>
