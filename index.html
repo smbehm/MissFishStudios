@@ -309,7 +309,9 @@
       document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+name);});
     }
     tabs.forEach(function(t){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab);window.scrollTo(0,0);});});
-    show(location.hash.replace('#','')==='lighting'?'lighting':'sound');
+    function fromHash(){var h=location.hash.replace('#','');if(h==='lighting'||h==='sound')show(h);else if(!document.querySelector('.panel.active'))show('sound');}
+    window.addEventListener('hashchange',fromHash);
+    fromHash();
   })();
 </script>
 </body>
