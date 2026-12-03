@@ -6,7 +6,7 @@
                Studios (Bali) studio / cinema room audio system. Covers the
                Two tabs: Sound Design (equipment + pricing, wiring
                diagram (inline SVG), AVA15
-               7.1.2 channel map, operating modes (Studio / Listen / Cinema),
+               7.1.4 channel map, operating modes (Studio / Listen / Cinema),
                control and automation plan, open items) and Lighting
                Design (coming soon). Tabs switch via #sound / #lighting.
                No external dependencies: edit this file and push to update
@@ -104,7 +104,7 @@
 </header>
 
 <div class="panel" id="panel-sound" role="tabpanel">
-  <p class="lead">Receiver: <b>Arcam Radia AVA15</b> · Layout: <b>7.1.2</b>, wired for 7.1.4</p>
+  <p class="lead">Receiver: <b>Arcam Radia AVA15</b> · Layout: <b>7.1.4</b> · Rear overheads on an Emotiva BasX A2+</p>
   <nav>
     <a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
     <a href="#channels">Channel map</a><a href="#modes">Modes</a><a href="#control">Control</a><a href="#open">Open items</a>
@@ -120,9 +120,10 @@
         <li>BenQ W4100i projector, 8 m fiber (AOC) HDMI 2.1. Directional: <b>Source</b> end at the AVA15, <b>Display</b> end at the projector.</li>
         <li>KEF R6 Meta ×3 — Left, Center, Right</li>
         <li>KEF Ci200RR-THX ×4 — side + rear surrounds (4 Ω nominal)</li>
-        <li>Focal Dôme Flax ×4 — ceiling, passive 8 Ω. 2 connected now, 2 wired for later.</li>
+        <li>Focal Dôme Flax ×4 — ceiling, passive 8 Ω. Top front pair on the AVA15, top rear pair on the BasX A2+.</li>
         <li>JL Audio E112 subwoofer</li>
         <li>Arcam Radia AVA15</li>
+        <li>Emotiva BasX A2+ — 2-ch Class A/B, rack-mounted, 12 V trigger from the AVA15</li>
       </ul>
     </div>
     <div class="card">
@@ -145,8 +146,10 @@
     <tr><td>Dirac Live Active Room Treatment (ART) license</td><td>1</td><td class="num">$299</td><td><span class="tag buy">buy</span></td></tr>
     <tr><td>Sub switch — ESP32 + 2 signal-grade relays + enclosure</td><td>1</td><td class="num">~$30–60 (est.)</td><td><span class="tag buy">buy · option A</span></td></tr>
     <tr><td>Sub switch — miniDSP 2x4 HD (click-free, adds sub EQ)</td><td>1</td><td class="num">~$250–390</td><td><span class="tag buy">option B</span></td></tr>
-    <tr class="future"><td>Emotiva BasX A2+ (230 V) — rear overheads</td><td>1</td><td class="num">~£679 UK / ~€823 EU</td><td><span class="tag future">later · 7.1.4</span></td></tr>
-    <tr class="total"><td>Now (AVA15 + Bass Control + ART + relay)</td><td></td><td class="num">≈ $5,130–5,160</td><td></td></tr>
+    <tr><td>Emotiva BasX A2+ (230 V) — top rear overheads</td><td>1</td><td class="num">~$579 US · £679 UK</td><td><span class="tag buy">buy</span></td></tr>
+    <tr><td>Emotiva rack ears for BasX A2+</td><td>1 set</td><td class="num">from $39</td><td><span class="tag buy">buy</span></td></tr>
+    <tr><td>12 V trigger cable (3.5 mm mono, AVA15 → A2+)</td><td>1</td><td class="num">~$10 (est.)</td><td><span class="tag buy">buy</span></td></tr>
+    <tr class="total"><td>Total (AVA15 + Dirac BC + ART + relay + A2+ + ears + trigger)</td><td></td><td class="num">≈ $5,755–5,785</td><td></td></tr>
   </table>
   <p class="small">Reference prices are manufacturer / retailer list prices (US unless noted) for budgeting. Indonesian pricing, import duty and VAT will differ — confirm with the local quote.</p>
 </section>
@@ -195,8 +198,9 @@
     <path class="spk" d="M670,340 L760,382" marker-end="url(#ay)"/>
     <path class="ln" d="M650,360 C700,420 700,520 760,542" marker-end="url(#a)"/><text x="690" y="510" class="lbl">HDMI out</text><text x="690" y="523" class="lbl">(fiber AOC)</text>
 
-    <path class="fl" d="M585,360 L585,436"/><text x="592" y="402" class="lbl">Pre-outs</text>
-    <path class="fl" d="M670,463 L760,463"/>
+    <path class="sig" d="M575,360 L575,436" marker-end="url(#ab)"/><text x="508" y="402" class="lbl">Pre-outs</text>
+    <path class="ctrl" d="M600,360 L600,436" marker-end="url(#ag)"/><text x="607" y="402" class="lbl">12 V trigger</text>
+    <path class="spk" d="M670,463 L760,463" marker-end="url(#ay)"/>
 
     <path class="ctrl" d="M200,472 L500,350" marker-end="url(#ag)"/><text x="318" y="408" class="lbl">IP control</text>
     <path class="ctrl" d="M115,506 L115,560 L250,560" marker-end="url(#ag)"/><text x="124" y="552" class="lbl">JSON API</text>
@@ -208,13 +212,13 @@
 
     <rect x="500" y="150" width="170" height="60" rx="8" class="box"/><text x="585" y="174" class="t" text-anchor="middle">Sub switch</text><text x="585" y="192" class="s" text-anchor="middle">ESP32 relay (or miniDSP)</text>
     <rect x="500" y="290" width="170" height="70" rx="8" class="hub"/><text x="585" y="320" class="t" text-anchor="middle">Arcam AVA15</text><text x="585" y="339" class="s" text-anchor="middle">9 amps · Dirac Live</text>
-    <rect x="500" y="436" width="170" height="54" rx="8" class="fut"/><text x="585" y="459" class="t" text-anchor="middle" fill="#c9b36a">Emotiva BasX A2+</text><text x="585" y="477" class="s" text-anchor="middle">future · 7.1.4</text>
+    <rect x="500" y="436" width="170" height="54" rx="8" class="box"/><text x="585" y="459" class="t" text-anchor="middle">Emotiva BasX A2+</text><text x="585" y="477" class="s" text-anchor="middle">2-ch · rack · trigger</text>
 
     <rect x="760" y="150" width="200" height="56" rx="8" class="box"/><text x="860" y="174" class="t" text-anchor="middle">JL Audio E112</text><text x="860" y="192" class="s" text-anchor="middle">subwoofer</text>
     <rect x="760" y="240" width="200" height="46" rx="8" class="box"/><text x="860" y="268" class="t" text-anchor="middle">KEF R6 Meta · L / C / R</text>
     <rect x="760" y="300" width="200" height="46" rx="8" class="box"/><text x="860" y="321" class="t" text-anchor="middle">KEF Ci200RR-THX ×4</text><text x="860" y="337" class="s" text-anchor="middle">sides + rears · 4 Ω</text>
-    <rect x="760" y="360" width="200" height="46" rx="8" class="box"/><text x="860" y="381" class="t" text-anchor="middle">Focal Dôme Flax ×2</text><text x="860" y="397" class="s" text-anchor="middle">top middle (active now)</text>
-    <rect x="760" y="438" width="200" height="50" rx="8" class="fut"/><text x="860" y="460" class="t" text-anchor="middle" fill="#c9b36a">Focal Dôme Flax ×2</text><text x="860" y="477" class="s" text-anchor="middle">rear tops · wired, capped</text>
+    <rect x="760" y="360" width="200" height="46" rx="8" class="box"/><text x="860" y="381" class="t" text-anchor="middle">Focal Dôme Flax ×2</text><text x="860" y="397" class="s" text-anchor="middle">top front · AVA15</text>
+    <rect x="760" y="438" width="200" height="50" rx="8" class="box"/><text x="860" y="460" class="t" text-anchor="middle">Focal Dôme Flax ×2</text><text x="860" y="477" class="s" text-anchor="middle">top rear · BasX A2+</text>
     <rect x="760" y="520" width="200" height="46" rx="8" class="box"/><text x="860" y="548" class="t" text-anchor="middle">BenQ W4100i</text>
 
     <rect x="30" y="450" width="170" height="56" rx="8" class="ctl"/><text x="115" y="474" class="t" text-anchor="middle">Home Assistant</text><text x="115" y="492" class="s" text-anchor="middle">+ custom dashboard</text>
@@ -225,23 +229,23 @@
     <span><i class="sw" style="border-color:#5ec8e5"></i>Line / digital signal</span>
     <span><i class="sw" style="border-color:#f2c230"></i>Speaker cable</span>
     <span><i class="sw" style="border-color:#6fd08c;border-top-style:dashed"></i>Control</span>
-    <span><i class="sw" style="border-color:#8a7533;border-top-style:dashed"></i>Future (7.1.4)</span>
   </div>
   <p class="note">Home Assistant also drives the sub switch (ESP32 over Wi-Fi) and mutes the Neumanns over the network (protocol to be confirmed). The Apollo has no open control API, so muting happens at the speakers.</p>
 </section>
 
 <section id="channels">
-  <h2><span class="n">03</span> AVA15 channel map · 7.1.2</h2>
+  <h2><span class="n">03</span> AVA15 channel map · 7.1.4</h2>
   <table>
     <tr><th>AVA15 output</th><th>Speaker</th><th>Notes</th></tr>
     <tr><td>Front L / C / R</td><td>KEF R6 Meta ×3</td><td>80 Hz crossover</td></tr>
     <tr><td>Surround L / R</td><td>KEF Ci200RR-THX</td><td>4 Ω — set impedance in setup menu</td></tr>
     <tr><td>Surround Back L / R</td><td>KEF Ci200RR-THX</td><td>4 Ω</td></tr>
-    <tr><td>Top Middle L / R</td><td>Focal Dôme Flax ×2</td><td>100–120 Hz crossover</td></tr>
+    <tr><td>Top Front L / R</td><td>Focal Dôme Flax ×2</td><td>100–120 Hz crossover</td></tr>
     <tr><td>Sub out</td><td>JL E112 (via relay)</td><td>—</td></tr>
-    <tr class="future"><td>Pre-outs (future)</td><td>BasX A2+ → rear Focals</td><td>7.1.4 upgrade</td></tr>
+    <tr><td>Pre-outs Top Rear L / R</td><td>BasX A2+ → Focal Dôme Flax ×2</td><td>100–120 Hz crossover · set A2+ gain so Dirac level-matches</td></tr>
+    <tr><td>12 V trigger out</td><td>BasX A2+ trigger in</td><td>A2+ powers on/off with the AVA15</td></tr>
   </table>
-  <p class="note">Mount the active overhead pair slightly in front of the main seat, roughly 70–80° up and about as wide as the L/R mains. Keep them well clear of the in-ceiling surrounds so the height layer stays distinct.</p>
+  <p class="note">Mount the top front pair ahead of the main seat (about 45° up from the listening position) and the top rear pair the same distance behind it, both roughly in line with the L/R mains. Keep all four well clear of the in-ceiling surrounds so the height layer stays distinct. Rack: the BasX A2+ is Class A/B — give the rack forced-air ventilation.</p>
 </section>
 
 <section id="modes">
@@ -260,7 +264,7 @@
     <div class="mode cinema">
       <h4>Cinema</h4>
       <div class="chain">Source → HDMI → AVA15 → projector</div>
-      <p>Sub relay set to AVA15, projector on, screen down. Lighting scene follows.</p>
+      <p>Sub relay set to AVA15, BasX A2+ wakes on trigger, projector on, screen down. Lighting scene follows.</p>
     </div>
   </div>
   <p class="note"><b>Sub switch order (no thumps):</b> mute both sources → flip the relay → wait 0.5 s → unmute the new source.</p>
