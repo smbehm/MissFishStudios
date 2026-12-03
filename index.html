@@ -12,13 +12,16 @@
                No external dependencies: edit this file and push to update
                the GitHub Pages site.
   Owner:       Sean Behm / Acoustic Images
-  Updated:     December 2026
+  Updated:     see <meta name="page-updated"> / page-version
   ============================================================================
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Bump both on every update: version +1, timestamp in UTC (ISO 8601). -->
+<meta name="page-version" content="v1">
+<meta name="page-updated" content="2026-12-03T04:30:00Z">
 <title>Miss Fish Studios – Design Plan</title>
 <style>
   :root{
@@ -77,6 +80,7 @@
   .tab.active{color:var(--text);border-bottom-color:var(--accent)}
   .panel{display:none} .panel.active{display:block}
   .lead{color:var(--muted);margin:0 0 4px}
+  .ver{display:inline-block;font-size:11px;font-weight:700;color:var(--bg);background:var(--accent);border-radius:999px;padding:1px 8px;margin-left:2px;vertical-align:1px}
   table.price td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   table.price tr.total td{font-weight:700;color:#fff;background:var(--panel2)}
   .small{color:var(--muted);font-size:13px;margin-top:10px}
@@ -96,7 +100,7 @@
 <header>
   <div class="eyebrow">Miss Fish Studios · Bali</div>
   <h1>Studio Design Plan</h1>
-  <div class="byline">Prepared by Sean Behm / Acoustic Images · Updated December 2026</div>
+  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v1</span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="sound">Sound Design</button>
     <button class="tab" role="tab" data-tab="lighting">Lighting Design</button>
@@ -310,6 +314,16 @@
 <footer>Miss Fish Studios · Acoustic Images · Edit <code>index.html</code> and push to update this page.</footer>
 </div>
 <script>
+  // Version + update time, rendered in the viewer's local timezone.
+  (function(){
+    var v=document.querySelector('meta[name="page-version"]').content;
+    var t=new Date(document.querySelector('meta[name="page-updated"]').content);
+    document.getElementById('version').textContent=v;
+    try{
+      var txt=t.toLocaleString(undefined,{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+      document.getElementById('updated').textContent='Updated '+txt;
+    }catch(e){}
+  })();
   // Tab switching: #sound (default) or #lighting; section anchors stay in Sound Design.
   (function(){
     var tabs=document.querySelectorAll('.tab');
