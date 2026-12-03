@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <!--
   ============================================================================
-  Title:       Miss Fish Studios – Audio System Plan (AVA15)
+  Title:       Miss Fish Studios – Sound & Lighting Design Plan
   Description: Single-file, dark-mode team reference page for the Miss Fish
                Studios (Bali) studio / cinema room audio system. Covers the
-               summary, equipment list, wiring diagram (inline SVG), AVA15
+               Two tabs: Sound Design (equipment + pricing, wiring
+               diagram (inline SVG), AVA15
                7.1.2 channel map, operating modes (Studio / Listen / Cinema),
-               control and automation plan, and open items.
+               control and automation plan, open items) and Lighting
+               Design (coming soon). Tabs switch via #sound / #lighting.
                No external dependencies: edit this file and push to update
                the GitHub Pages site.
   Owner:       Sean Behm / Acoustic Images
@@ -17,7 +19,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miss Fish Studios – Audio System Plan</title>
+<title>Miss Fish Studios – Design Plan</title>
 <style>
   :root{
     --bg:#0d0f12; --panel:#15181d; --panel2:#1b1f26; --line:#2a2f38;
@@ -28,7 +30,7 @@
   html,body{margin:0;background:var(--bg);color:var(--text);
     font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
   .wrap{max-width:1040px;margin:0 auto;padding:48px 24px 80px}
-  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:32px}
+  header{margin-bottom:28px}
   .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
   h1{font-size:34px;line-height:1.2;margin:8px 0 6px;font-weight:700}
   .byline{color:var(--muted);font-size:14px}
@@ -68,6 +70,19 @@
   .note{background:#1a1710;border:1px solid #3d3416;border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;color:#e9dfbf;font-size:15px;margin-top:14px}
   ol.items li::marker{color:var(--accent);font-weight:700}
   footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--muted);font-size:13px}
+  .tabs{display:flex;gap:6px;margin-top:22px;border-bottom:1px solid var(--line)}
+  .tab{background:none;border:none;color:var(--muted);font:inherit;font-weight:600;font-size:15px;
+    padding:10px 16px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab:hover{color:var(--text)}
+  .tab.active{color:var(--text);border-bottom-color:var(--accent)}
+  .panel{display:none} .panel.active{display:block}
+  .lead{color:var(--muted);margin:0 0 4px}
+  table.price td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  table.price tr.total td{font-weight:700;color:#fff;background:var(--panel2)}
+  .small{color:var(--muted);font-size:13px;margin-top:10px}
+  .soon{background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);padding:72px 24px;text-align:center;margin-top:24px}
+  .soon-h{justify-content:center;font-size:30px;margin:10px 0 12px}
+  .soon p{color:var(--muted);max-width:560px;margin:0 auto}
   @media print{
     nav{display:none}
     html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -80,28 +95,24 @@
 
 <header>
   <div class="eyebrow">Miss Fish Studios · Bali</div>
-  <h1>Audio System Plan</h1>
-  <div class="byline">Prepared by Sean Behm / Acoustic Images · Receiver: Arcam Radia AVA15 · Layout: 7.1.2 (wired for 7.1.4) · Updated December 2026</div>
-  <nav>
-    <a href="#summary">Summary</a><a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
-    <a href="#channels">Channel map</a><a href="#modes">Modes</a><a href="#control">Control</a><a href="#open">Open items</a>
-  </nav>
+  <h1>Studio Design Plan</h1>
+  <div class="byline">Prepared by Sean Behm / Acoustic Images · Updated December 2026</div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="sound">Sound Design</button>
+    <button class="tab" role="tab" data-tab="lighting">Lighting Design</button>
+  </div>
 </header>
 
-<section id="summary">
-  <h2><span class="n">01</span> Summary</h2>
-  <div class="grid">
-    <div class="card"><div class="k">Receiver</div><div class="v">Arcam Radia AVA15</div><div class="d">9 amp channels, 12 channels of processing, Dirac Live. Replaces the Marantz Cinema 40.</div></div>
-    <div class="card"><div class="k">Layout now</div><div class="v">7.1.2</div><div class="d">Cable run to all 4 Focal overheads; only the top-middle pair connected for now.</div></div>
-    <div class="card"><div class="k">Path to 7.1.4</div><div class="v">Add a 2-channel amp</div><div class="d">Emotiva BasX A2+ (230 V version, 12 V trigger) on the AVA15 pre-outs powers the rear overhead pair.</div></div>
-    <div class="card"><div class="k">Studio vs room</div><div class="v">Two separate systems</div><div class="d">Neumann KH310 II run from the Apollo x8. Room speakers run from the AVA15. The JL E112 sub is shared through a relay switch.</div></div>
-    <div class="card"><div class="k">Control</div><div class="v">Home Assistant hub</div><div class="d">ESP32 sub relay + WLED lighting + AVA15, driven from one custom web/iPad dashboard.</div></div>
-    <div class="card"><div class="k">Atmos film mixing</div><div class="v">Nice-to-have, not in scope</div><div class="d">Leave spare conduit to every speaker location so a discrete mixing path can be added later.</div></div>
-  </div>
-</section>
+<div class="panel" id="panel-sound" role="tabpanel">
+  <p class="lead">Receiver: <b>Arcam Radia AVA15</b> · Layout: <b>7.1.2</b>, wired for 7.1.4</p>
+  <nav>
+    <a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
+    <a href="#channels">Channel map</a><a href="#modes">Modes</a><a href="#control">Control</a><a href="#open">Open items</a>
+  </nav>
+
 
 <section id="equipment">
-  <h2><span class="n">02</span> Equipment</h2>
+  <h2><span class="n">01</span> Equipment</h2>
   <div class="grid">
     <div class="card">
       <h3 style="margin-top:0">Room / cinema</h3>
@@ -124,19 +135,24 @@
         <li>Mac Pro (Ableton)</li>
       </ul>
     </div>
-    <div class="card">
-      <h3 style="margin-top:0">To buy</h3>
-      <ul>
-        <li>Arcam AVA15 + Dirac Bass Control / ART licenses <span class="tag buy">quote: Audio Centre, Jakarta</span></li>
-        <li>ESP32 + 2 signal-grade relays, or a miniDSP, for sub switching <span class="tag buy">buy</span></li>
-        <li>Emotiva BasX A2+ (230 V) <span class="tag future">later · 7.1.4</span></li>
-      </ul>
-    </div>
   </div>
+  <h3>To buy · pricing</h3>
+  <table class="price">
+    <tr><th>Item</th><th>Qty</th><th>Reference price (USD)</th><th>Status</th></tr>
+    <tr><td>Arcam Radia AVA15</td><td>1</td><td class="num">$4,499.95</td><td><span class="tag buy">quote: Audio Centre, Jakarta</span></td></tr>
+    <tr><td>Dirac Live Room Correction</td><td>—</td><td class="num">Included</td><td><span class="tag">ships with AVA15</span></td></tr>
+    <tr><td>Dirac Live Bass Control license</td><td>1</td><td class="num">$299</td><td><span class="tag buy">buy</span></td></tr>
+    <tr><td>Dirac Live Active Room Treatment (ART) license</td><td>1</td><td class="num">$299</td><td><span class="tag buy">buy</span></td></tr>
+    <tr><td>Sub switch — ESP32 + 2 signal-grade relays + enclosure</td><td>1</td><td class="num">~$30–60 (est.)</td><td><span class="tag buy">buy · option A</span></td></tr>
+    <tr><td>Sub switch — miniDSP 2x4 HD (click-free, adds sub EQ)</td><td>1</td><td class="num">~$250–390</td><td><span class="tag buy">option B</span></td></tr>
+    <tr class="future"><td>Emotiva BasX A2+ (230 V) — rear overheads</td><td>1</td><td class="num">~£679 UK / ~€823 EU</td><td><span class="tag future">later · 7.1.4</span></td></tr>
+    <tr class="total"><td>Now (AVA15 + Bass Control + ART + relay)</td><td></td><td class="num">≈ $5,130–5,160</td><td></td></tr>
+  </table>
+  <p class="small">Reference prices are manufacturer / retailer list prices (US unless noted) for budgeting. Indonesian pricing, import duty and VAT will differ — confirm with the local quote.</p>
 </section>
 
 <section id="diagram">
-  <h2><span class="n">03</span> System diagram</h2>
+  <h2><span class="n">02</span> System diagram</h2>
   <div class="diagram">
   <svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif" role="img" aria-label="Wiring diagram">
     <defs>
@@ -215,7 +231,7 @@
 </section>
 
 <section id="channels">
-  <h2><span class="n">04</span> AVA15 channel map · 7.1.2</h2>
+  <h2><span class="n">03</span> AVA15 channel map · 7.1.2</h2>
   <table>
     <tr><th>AVA15 output</th><th>Speaker</th><th>Notes</th></tr>
     <tr><td>Front L / C / R</td><td>KEF R6 Meta ×3</td><td>80 Hz crossover</td></tr>
@@ -229,7 +245,7 @@
 </section>
 
 <section id="modes">
-  <h2><span class="n">05</span> Operating modes</h2>
+  <h2><span class="n">04</span> Operating modes</h2>
   <div class="modes">
     <div class="mode">
       <h4>Studio</h4>
@@ -251,7 +267,7 @@
 </section>
 
 <section id="control">
-  <h2><span class="n">06</span> Control &amp; automation</h2>
+  <h2><span class="n">05</span> Control &amp; automation</h2>
   <div class="grid">
     <div class="card"><div class="k">Hub</div><div class="v">Home Assistant</div><div class="d">The custom web/iPad dashboard sits on top. Each mode is a scene, so audio, sub, projector and lighting change together.</div></div>
     <div class="card"><div class="k">AVA15</div><div class="v">IP / RS-232 (to confirm)</div><div class="d">Expected from earlier Arcam models and community HA integrations. <b>Get the AVA15 custom-install notes from Audio Centre before buying.</b></div></div>
@@ -263,18 +279,38 @@
 </section>
 
 <section id="open">
-  <h2><span class="n">07</span> Open items</h2>
+  <h2><span class="n">06</span> Open items</h2>
   <ol class="items">
-    <li>Audio Centre quote for the AVA15 + Dirac licenses; confirm stock and lead time.</li>
-    <li>Confirm the AVA15 control protocol (IP / RS-232).</li>
+    <li>Confirm the AVA15 control protocol (IP / RS-232) — ask Audio Centre for the custom-install notes.</li>
     <li>Confirm Neumann KH310 II network mute control.</li>
-    <li>Confirm Emotiva BasX A2+ price and 230 V availability.</li>
-    <li>Pull cable for all 4 overheads, plus spare conduit for future Atmos mixing.</li>
-    <li>Plan rack ventilation (Bali heat, plus the AVA15 driving four 4 Ω loads).</li>
+    <li>Confirm Emotiva BasX A2+ 230 V availability and local price.</li>
   </ol>
 </section>
 
+</div><!-- /panel-sound -->
+
+<div class="panel" id="panel-lighting" role="tabpanel">
+  <div class="soon">
+    <div class="eyebrow">Lighting Design</div>
+    <h2 class="soon-h">Coming soon</h2>
+    <p>Addressable RGB+WW behind the floated acoustic panels, ceiling fixtures, WLED control and audio-reactive scenes — plan in progress.</p>
+  </div>
+</div>
+
 <footer>Miss Fish Studios · Acoustic Images · Edit <code>index.html</code> and push to update this page.</footer>
 </div>
+<script>
+  // Tab switching: #sound (default) or #lighting; section anchors stay in Sound Design.
+  (function(){
+    var tabs=document.querySelectorAll('.tab');
+    function show(name){
+      if(name!=='lighting') name='sound';
+      tabs.forEach(function(t){var on=t.dataset.tab===name;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.toggle('active',p.id==='panel-'+name);});
+    }
+    tabs.forEach(function(t){t.addEventListener('click',function(){history.replaceState(null,'','#'+t.dataset.tab);show(t.dataset.tab);window.scrollTo(0,0);});});
+    show(location.hash.replace('#','')==='lighting'?'lighting':'sound');
+  })();
+</script>
 </body>
 </html>
