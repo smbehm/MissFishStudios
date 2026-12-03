@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  Title:       Miss Fish Studios – Audio System Plan (AVA15)
+  Description: Single-file, dark-mode team reference page for the Miss Fish
+               Studios (Bali) studio / cinema room audio system. Covers the
+               summary, equipment list, wiring diagram (inline SVG), AVA15
+               7.1.2 channel map, operating modes (Studio / Listen / Cinema),
+               control and automation plan, and open items.
+               No external dependencies: edit this file and push to update
+               the GitHub Pages site.
+  Owner:       Sean Behm / Acoustic Images
+  Updated:     December 2026
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miss Fish Studios – Audio System Plan</title>
+<style>
+  :root{
+    --bg:#0d0f12; --panel:#15181d; --panel2:#1b1f26; --line:#2a2f38;
+    --text:#e6e8eb; --muted:#9aa3ad; --accent:#f2c230; --accent2:#5ec8e5;
+    --ok:#6fd08c; --warn:#f0a35e; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 24px 80px}
+  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:32px}
+  .eyebrow{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  h1{font-size:34px;line-height:1.2;margin:8px 0 6px;font-weight:700}
+  .byline{color:var(--muted);font-size:14px}
+  nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:5px 11px;border:1px solid var(--line);border-radius:999px}
+  nav a:hover{color:var(--text);border-color:var(--accent)}
+  section{margin:44px 0}
+  h2{font-size:21px;margin:0 0 16px;display:flex;align-items:center;gap:10px}
+  h2 .n{color:var(--accent);font-variant-numeric:tabular-nums}
+  h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0;padding-left:20px} li{margin:6px 0}
+  b,strong{color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .card .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .card .v{font-weight:600;margin-top:4px}
+  .card .d{color:var(--muted);font-size:14px;margin-top:6px}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+  .tag.future{border-color:#5a4a1a;color:var(--accent)}
+  .tag.buy{border-color:#1f4a5a;color:var(--accent2)}
+  table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+  th{background:var(--panel2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  tr:last-child td{border-bottom:none}
+  tr.future td{color:var(--muted);font-style:italic}
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;overflow-x:auto}
+  .diagram svg{display:block;min-width:860px;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:13px;margin-top:10px}
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .sw{width:26px;height:0;border-top:2px solid}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .mode{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
+  .mode.listen{border-top-color:var(--accent2)} .mode.cinema{border-top-color:var(--ok)}
+  .mode h4{margin:0 0 8px;font-size:17px}
+  .mode .chain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent2);margin-bottom:8px}
+  .note{background:#1a1710;border:1px solid #3d3416;border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;color:#e9dfbf;font-size:15px;margin-top:14px}
+  ol.items li::marker{color:var(--accent);font-weight:700}
+  footer{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--muted);font-size:13px}
+  @media print{
+    nav{display:none}
+    html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Miss Fish Studios · Bali</div>
+  <h1>Audio System Plan</h1>
+  <div class="byline">Prepared by Sean Behm / Acoustic Images · Receiver: Arcam Radia AVA15 · Layout: 7.1.2 (wired for 7.1.4) · Updated December 2026</div>
+  <nav>
+    <a href="#summary">Summary</a><a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
+    <a href="#channels">Channel map</a><a href="#modes">Modes</a><a href="#control">Control</a><a href="#open">Open items</a>
+  </nav>
+</header>
+
+<section id="summary">
+  <h2><span class="n">01</span> Summary</h2>
+  <div class="grid">
+    <div class="card"><div class="k">Receiver</div><div class="v">Arcam Radia AVA15</div><div class="d">9 amp channels, 12 channels of processing, Dirac Live. Replaces the Marantz Cinema 40.</div></div>
+    <div class="card"><div class="k">Layout now</div><div class="v">7.1.2</div><div class="d">Cable run to all 4 Focal overheads; only the top-middle pair connected for now.</div></div>
+    <div class="card"><div class="k">Path to 7.1.4</div><div class="v">Add a 2-channel amp</div><div class="d">Emotiva BasX A2+ (230 V version, 12 V trigger) on the AVA15 pre-outs powers the rear overhead pair.</div></div>
+    <div class="card"><div class="k">Studio vs room</div><div class="v">Two separate systems</div><div class="d">Neumann KH310 II run from the Apollo x8. Room speakers run from the AVA15. The JL E112 sub is shared through a relay switch.</div></div>
+    <div class="card"><div class="k">Control</div><div class="v">Home Assistant hub</div><div class="d">ESP32 sub relay + WLED lighting + AVA15, driven from one custom web/iPad dashboard.</div></div>
+    <div class="card"><div class="k">Atmos film mixing</div><div class="v">Nice-to-have, not in scope</div><div class="d">Leave spare conduit to every speaker location so a discrete mixing path can be added later.</div></div>
+  </div>
+</section>
+
+<section id="equipment">
+  <h2><span class="n">02</span> Equipment</h2>
+  <div class="grid">
+    <div class="card">
+      <h3 style="margin-top:0">Room / cinema</h3>
+      <ul>
+        <li>BenQ W4100i projector, 8 m fiber (AOC) HDMI 2.1. Directional: <b>Source</b> end at the AVA15, <b>Display</b> end at the projector.</li>
+        <li>KEF R6 Meta ×3 — Left, Center, Right</li>
+        <li>KEF Ci200RR-THX ×4 — side + rear surrounds (4 Ω nominal)</li>
+        <li>Focal Dôme Flax ×4 — ceiling, passive 8 Ω. 2 connected now, 2 wired for later.</li>
+        <li>JL Audio E112 subwoofer</li>
+        <li>Arcam Radia AVA15</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Studio</h3>
+      <ul>
+        <li>Neumann KH310 II pair (active, network-controllable)</li>
+        <li>Universal Audio Apollo x8 Gen2</li>
+        <li>Neumann MA 1 calibration</li>
+        <li>Neumann TLM 103, NDH 30 headphones ×2</li>
+        <li>Mac Pro (Ableton)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">To buy</h3>
+      <ul>
+        <li>Arcam AVA15 + Dirac Bass Control / ART licenses <span class="tag buy">quote: Audio Centre, Jakarta</span></li>
+        <li>ESP32 + 2 signal-grade relays, or a miniDSP, for sub switching <span class="tag buy">buy</span></li>
+        <li>Emotiva BasX A2+ (230 V) <span class="tag future">later · 7.1.4</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="diagram">
+  <h2><span class="n">03</span> System diagram</h2>
+  <div class="diagram">
+  <svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif" role="img" aria-label="Wiring diagram">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9aa3ad"/></marker>
+      <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f2c230"/></marker>
+      <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5ec8e5"/></marker>
+      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6fd08c"/></marker>
+      <style>
+        .box{fill:#1b1f26;stroke:#3a414c;stroke-width:1.2}
+        .hub{fill:#241f0e;stroke:#f2c230;stroke-width:1.6}
+        .fut{fill:#15181d;stroke:#6b5a24;stroke-width:1.2;stroke-dasharray:5 4}
+        .ctl{fill:#10211a;stroke:#6fd08c;stroke-width:1.2}
+        .t{fill:#e6e8eb;font-size:14px;font-weight:600}
+        .s{fill:#9aa3ad;font-size:11.5px}
+        .lbl{fill:#9aa3ad;font-size:11px}
+        .ln{stroke:#9aa3ad;stroke-width:1.5;fill:none}
+        .spk{stroke:#f2c230;stroke-width:1.6;fill:none}
+        .sig{stroke:#5ec8e5;stroke-width:1.5;fill:none}
+        .ctrl{stroke:#6fd08c;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+        .fl{stroke:#8a7533;stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+      </style>
+    </defs>
+
+    <!-- column captions -->
+    <text x="30" y="20" class="lbl" letter-spacing="1.5">SOURCES / STUDIO</text>
+    <text x="500" y="20" class="lbl" letter-spacing="1.5">PROCESSING / SWITCHING</text>
+    <text x="760" y="20" class="lbl" letter-spacing="1.5">SPEAKERS / DISPLAY</text>
+
+    <!-- edges (drawn first) -->
+    <path class="sig" d="M180,268 L250,180" marker-end="url(#ab)"/><text x="186" y="214" class="lbl">Thunderbolt</text>
+    <path class="sig" d="M335,140 L335,92" marker-end="url(#ab)"/><text x="342" y="120" class="lbl">Monitor outs (XLR)</text>
+    <path class="sig" d="M420,160 L500,174" marker-end="url(#ab)"/><text x="426" y="152" class="lbl">Line out · sub</text>
+    <path class="sig" d="M420,190 L510,292" marker-end="url(#ab)"/><text x="404" y="248" class="lbl">S/PDIF coax</text><text x="404" y="261" class="lbl">(Listen mode)</text>
+    <path class="sig" d="M180,290 L500,330" marker-end="url(#ab)"/><text x="270" y="322" class="lbl">HDMI (movies / video)</text>
+    <path class="sig" d="M585,290 L585,212" marker-end="url(#ab)"/><text x="592" y="256" class="lbl">Sub out</text>
+    <path class="sig" d="M670,178 L760,178" marker-end="url(#ab)"/>
+
+    <path class="spk" d="M670,305 L760,262" marker-end="url(#ay)"/>
+    <path class="spk" d="M670,322 L760,322" marker-end="url(#ay)"/>
+    <path class="spk" d="M670,340 L760,382" marker-end="url(#ay)"/>
+    <path class="ln" d="M650,360 C700,420 700,520 760,542" marker-end="url(#a)"/><text x="690" y="510" class="lbl">HDMI out</text><text x="690" y="523" class="lbl">(fiber AOC)</text>
+
+    <path class="fl" d="M585,360 L585,436"/><text x="592" y="402" class="lbl">Pre-outs</text>
+    <path class="fl" d="M670,463 L760,463"/>
+
+    <path class="ctrl" d="M200,472 L500,350" marker-end="url(#ag)"/><text x="318" y="408" class="lbl">IP control</text>
+    <path class="ctrl" d="M115,506 L115,560 L250,560" marker-end="url(#ag)"/><text x="124" y="552" class="lbl">JSON API</text>
+    
+    <!-- nodes -->
+    <rect x="30" y="250" width="150" height="56" rx="8" class="box"/><text x="105" y="274" class="t" text-anchor="middle">Mac Pro</text><text x="105" y="292" class="s" text-anchor="middle">Ableton / video</text>
+    <rect x="250" y="140" width="170" height="56" rx="8" class="box"/><text x="335" y="164" class="t" text-anchor="middle">UA Apollo x8 Gen2</text><text x="335" y="182" class="s" text-anchor="middle">Console bass mgmt</text>
+    <rect x="250" y="36" width="170" height="56" rx="8" class="box"/><text x="335" y="60" class="t" text-anchor="middle">Neumann KH310 II</text><text x="335" y="78" class="s" text-anchor="middle">L / R · MA 1 calibrated</text>
+
+    <rect x="500" y="150" width="170" height="60" rx="8" class="box"/><text x="585" y="174" class="t" text-anchor="middle">Sub switch</text><text x="585" y="192" class="s" text-anchor="middle">ESP32 relay (or miniDSP)</text>
+    <rect x="500" y="290" width="170" height="70" rx="8" class="hub"/><text x="585" y="320" class="t" text-anchor="middle">Arcam AVA15</text><text x="585" y="339" class="s" text-anchor="middle">9 amps · Dirac Live</text>
+    <rect x="500" y="436" width="170" height="54" rx="8" class="fut"/><text x="585" y="459" class="t" text-anchor="middle" fill="#c9b36a">Emotiva BasX A2+</text><text x="585" y="477" class="s" text-anchor="middle">future · 7.1.4</text>
+
+    <rect x="760" y="150" width="200" height="56" rx="8" class="box"/><text x="860" y="174" class="t" text-anchor="middle">JL Audio E112</text><text x="860" y="192" class="s" text-anchor="middle">subwoofer</text>
+    <rect x="760" y="240" width="200" height="46" rx="8" class="box"/><text x="860" y="268" class="t" text-anchor="middle">KEF R6 Meta · L / C / R</text>
+    <rect x="760" y="300" width="200" height="46" rx="8" class="box"/><text x="860" y="321" class="t" text-anchor="middle">KEF Ci200RR-THX ×4</text><text x="860" y="337" class="s" text-anchor="middle">sides + rears · 4 Ω</text>
+    <rect x="760" y="360" width="200" height="46" rx="8" class="box"/><text x="860" y="381" class="t" text-anchor="middle">Focal Dôme Flax ×2</text><text x="860" y="397" class="s" text-anchor="middle">top middle (active now)</text>
+    <rect x="760" y="438" width="200" height="50" rx="8" class="fut"/><text x="860" y="460" class="t" text-anchor="middle" fill="#c9b36a">Focal Dôme Flax ×2</text><text x="860" y="477" class="s" text-anchor="middle">rear tops · wired, capped</text>
+    <rect x="760" y="520" width="200" height="46" rx="8" class="box"/><text x="860" y="548" class="t" text-anchor="middle">BenQ W4100i</text>
+
+    <rect x="30" y="450" width="170" height="56" rx="8" class="ctl"/><text x="115" y="474" class="t" text-anchor="middle">Home Assistant</text><text x="115" y="492" class="s" text-anchor="middle">+ custom dashboard</text>
+    <rect x="250" y="537" width="170" height="46" rx="8" class="ctl"/><text x="335" y="565" class="t" text-anchor="middle">WLED / LEDs</text>
+  </svg>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="border-color:#5ec8e5"></i>Line / digital signal</span>
+    <span><i class="sw" style="border-color:#f2c230"></i>Speaker cable</span>
+    <span><i class="sw" style="border-color:#6fd08c;border-top-style:dashed"></i>Control</span>
+    <span><i class="sw" style="border-color:#8a7533;border-top-style:dashed"></i>Future (7.1.4)</span>
+  </div>
+  <p class="note">Home Assistant also drives the sub switch (ESP32 over Wi-Fi) and mutes the Neumanns over the network (protocol to be confirmed). The Apollo has no open control API, so muting happens at the speakers.</p>
+</section>
+
+<section id="channels">
+  <h2><span class="n">04</span> AVA15 channel map · 7.1.2</h2>
+  <table>
+    <tr><th>AVA15 output</th><th>Speaker</th><th>Notes</th></tr>
+    <tr><td>Front L / C / R</td><td>KEF R6 Meta ×3</td><td>80 Hz crossover</td></tr>
+    <tr><td>Surround L / R</td><td>KEF Ci200RR-THX</td><td>4 Ω — set impedance in setup menu</td></tr>
+    <tr><td>Surround Back L / R</td><td>KEF Ci200RR-THX</td><td>4 Ω</td></tr>
+    <tr><td>Top Middle L / R</td><td>Focal Dôme Flax ×2</td><td>100–120 Hz crossover</td></tr>
+    <tr><td>Sub out</td><td>JL E112 (via relay)</td><td>—</td></tr>
+    <tr class="future"><td>Pre-outs (future)</td><td>BasX A2+ → rear Focals</td><td>7.1.4 upgrade</td></tr>
+  </table>
+  <p class="note">Mount the active overhead pair slightly in front of the main seat, roughly 70–80° up and about as wide as the L/R mains. Keep them well clear of the in-ceiling surrounds so the height layer stays distinct.</p>
+</section>
+
+<section id="modes">
+  <h2><span class="n">05</span> Operating modes</h2>
+  <div class="modes">
+    <div class="mode">
+      <h4>Studio</h4>
+      <div class="chain">Ableton → Apollo → KH310 II + E112</div>
+      <p>Sub relay set to Apollo. AVA15 in standby. Bass management done in UA Console.</p>
+    </div>
+    <div class="mode listen">
+      <h4>Listen · full room</h4>
+      <div class="chain">Ableton → Apollo S/PDIF → AVA15 → all room speakers</div>
+      <p>One dashboard button mutes the Neumanns, switches the sub relay to the AVA15 and wakes it on the S/PDIF input. The stereo mix is upmixed across the room (Dolby Surround or DTS Neural:X — pick by ear on house tracks).</p>
+    </div>
+    <div class="mode cinema">
+      <h4>Cinema</h4>
+      <div class="chain">Source → HDMI → AVA15 → projector</div>
+      <p>Sub relay set to AVA15, projector on, screen down. Lighting scene follows.</p>
+    </div>
+  </div>
+  <p class="note"><b>Sub switch order (no thumps):</b> mute both sources → flip the relay → wait 0.5 s → unmute the new source.</p>
+</section>
+
+<section id="control">
+  <h2><span class="n">06</span> Control &amp; automation</h2>
+  <div class="grid">
+    <div class="card"><div class="k">Hub</div><div class="v">Home Assistant</div><div class="d">The custom web/iPad dashboard sits on top. Each mode is a scene, so audio, sub, projector and lighting change together.</div></div>
+    <div class="card"><div class="k">AVA15</div><div class="v">IP / RS-232 (to confirm)</div><div class="d">Expected from earlier Arcam models and community HA integrations. <b>Get the AVA15 custom-install notes from Audio Centre before buying.</b></div></div>
+    <div class="card"><div class="k">Sub relay</div><div class="v">ESP32 + ESPHome</div><div class="d">Appears in HA as a switch. A miniDSP is a click-free alternative that adds sub EQ.</div></div>
+    <div class="card"><div class="k">Neumanns</div><div class="v">Network mute</div><div class="d">Confirm the KH310 II control protocol first.</div></div>
+    <div class="card"><div class="k">Apollo</div><div class="v">No open API</div><div class="d">Mute at the speakers instead.</div></div>
+    <div class="card"><div class="k">WLED</div><div class="v">JSON API + native HA</div><div class="d">Easy to script into the scenes.</div></div>
+  </div>
+</section>
+
+<section id="open">
+  <h2><span class="n">07</span> Open items</h2>
+  <ol class="items">
+    <li>Audio Centre quote for the AVA15 + Dirac licenses; confirm stock and lead time.</li>
+    <li>Confirm the AVA15 control protocol (IP / RS-232).</li>
+    <li>Confirm Neumann KH310 II network mute control.</li>
+    <li>Confirm Emotiva BasX A2+ price and 230 V availability.</li>
+    <li>Pull cable for all 4 overheads, plus spare conduit for future Atmos mixing.</li>
+    <li>Plan rack ventilation (Bali heat, plus the AVA15 driving four 4 Ω loads).</li>
+  </ol>
+</section>
+
+<footer>Miss Fish Studios · Acoustic Images · Edit <code>index.html</code> and push to update this page.</footer>
+</div>
+</body>
+</html>
