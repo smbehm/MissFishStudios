@@ -6,7 +6,7 @@
                Studios (Bali) studio / cinema room audio system. Covers the
                Two tabs: Sound Design (summary, equipment + pricing, wiring
                diagram (inline SVG), AVA15
-               7.1.4 channel map, operating modes (Studio / Listen / Cinema),
+               7.1.4 channel map, operating modes (Studio / Listen / Gaming and Cinema / Club Live Stream),
                control and automation plan, open items) and Lighting
                Design (coming soon). Tabs switch via #sound / #lighting.
                No external dependencies: edit this file and push to update
@@ -20,8 +20,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Bump both on every update: version +1, timestamp in UTC (ISO 8601). -->
-<meta name="page-version" content="v3">
-<meta name="page-updated" content="2026-12-03T04:42:00Z">
+<meta name="page-version" content="v4">
+<meta name="page-updated" content="2026-12-03T04:51:00Z">
 <title>Miss Fish Studios – Design Plan</title>
 <style>
   :root{
@@ -65,9 +65,10 @@
   .legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:13px;margin-top:10px}
   .legend span{display:inline-flex;align-items:center;gap:8px}
   .sw{width:26px;height:0;border-top:2px solid}
-  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
   .mode{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
-  .mode.listen{border-top-color:var(--accent2)} .mode.cinema{border-top-color:var(--ok)}
+  .mode.listen{border-top-color:var(--accent2)} .mode.cinema{border-top-color:var(--ok)} .mode.club{border-top-color:#c38cf2}
+  .mode .engage{font-weight:600;color:#fff;margin-top:8px}
   .mode h4{margin:0 0 8px;font-size:17px}
   .mode .chain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent2);margin-bottom:8px}
   .note{background:#1a1710;border:1px solid #3d3416;border-left:3px solid var(--accent);border-radius:8px;padding:12px 16px;color:#e9dfbf;font-size:15px;margin-top:14px}
@@ -100,7 +101,7 @@
 <header>
   <div class="eyebrow">Miss Fish Studios · Bali</div>
   <h1>Studio Design Plan</h1>
-  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v3</span></div>
+  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v4</span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="sound">Sound Design</button>
     <button class="tab" role="tab" data-tab="lighting">Lighting Design</button>
@@ -272,9 +273,16 @@
       <p>One dashboard button mutes the Neumanns, switches the sub relay to the AVA15 and wakes it on the S/PDIF input. The stereo mix is upmixed across the room (Dolby Surround or DTS Neural:X — pick by ear on house tracks).</p>
     </div>
     <div class="mode cinema">
-      <h4>Cinema</h4>
-      <div class="chain">Source → HDMI → AVA15 → projector</div>
-      <p>Sub relay set to AVA15, A2100i wakes on trigger, projector on, screen down. Lighting scene follows.</p>
+      <h4>Gaming and Cinema</h4>
+      <div class="chain">Source → HDMI → AVA15 → projector + 7.1.4</div>
+      <p>Sub relay set to AVA15, A2100i wakes on trigger, screen down and projector on, Dell U5226KW monitor lowers. Lighting scene dims after the projector turns on.</p>
+      <p class="engage">Full Dolby Atmos surround engages.</p>
+    </div>
+    <div class="mode club">
+      <h4>Club Live Stream</h4>
+      <div class="chain">Club stream → AVA15 → projector + 7.1.4</div>
+      <p>Sub relay set to AVA15, A2100i wakes on trigger, screen down and projector on. Lighting scene dims after the projector turns on.</p>
+      <p class="engage">Full-room stereo mode engages across all 7.1.4 speakers.</p>
     </div>
   </div>
 </section>
