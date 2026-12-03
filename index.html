@@ -22,8 +22,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Bump both on every update: version +1, timestamp in UTC (ISO 8601). -->
-<meta name="page-version" content="v5">
-<meta name="page-updated" content="2026-12-03T04:56:00Z">
+<meta name="page-version" content="v6">
+<meta name="page-updated" content="2026-12-03T05:02:00Z">
 <title>Miss Fish Studios – Design Plan</title>
 <style>
   :root{
@@ -69,7 +69,7 @@
   .sw{width:26px;height:0;border-top:2px solid}
   .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px}
   .mode{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
-  .mode.listen{border-top-color:var(--accent2)} .mode.cinema{border-top-color:var(--ok)} .mode.club{border-top-color:#c38cf2}
+  .mode.listen{border-top-color:var(--accent2)} .mode.cinema{border-top-color:var(--ok)} .mode.club{border-top-color:#c38cf2} .mode.tbd{border-top-color:#9aa3ad;border-style:dashed;border-top-style:solid}
   .mode .engage{font-weight:600;color:#fff;margin-top:8px}
   .mode h4{margin:0 0 8px;font-size:17px}
   .mode .chain{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--accent2);margin-bottom:8px}
@@ -133,7 +133,7 @@
 <header>
   <div class="eyebrow">Miss Fish Studios · Bali</div>
   <h1>Studio Design Plan</h1>
-  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v5</span></div>
+  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v6</span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="sound">Sound Design</button>
     <button class="tab" role="tab" data-tab="lighting">Lighting Design</button>
@@ -315,6 +315,11 @@
       <div class="chain">Club stream → AVA15 → projector + 7.1.4</div>
       <p>Sub relay set to AVA15, A2100i wakes on trigger, screen down and projector on. Lighting scene dims after the projector turns on.</p>
       <p class="engage">Full-room stereo mode engages across all 7.1.4 speakers.</p>
+    </div>
+    <div class="mode tbd">
+      <h4>Podcast Mode</h4>
+      <div class="chain">TBD</div>
+      <p>Presets and room automations to be defined with Brodie.</p>
     </div>
   </div>
 </section>
