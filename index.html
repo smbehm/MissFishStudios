@@ -22,8 +22,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Bump both on every update: version +1, timestamp in UTC (ISO 8601). -->
-<meta name="page-version" content="v7">
-<meta name="page-updated" content="2026-12-03T05:24:00Z">
+<meta name="page-version" content="v8">
+<meta name="page-updated" content="2026-12-03T09:45:00Z">
 <title>Miss Fish Studios – Design Plan</title>
 <style>
   :root{
@@ -133,7 +133,7 @@
 <header>
   <div class="eyebrow">Miss Fish Studios · Bali</div>
   <h1>Studio Design Plan</h1>
-  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v7</span></div>
+  <div class="byline">Prepared by Sean Behm / Acoustic Images · <span id="updated" title="Shown in your local time">Updated 2026-12-03T04:30:00Z UTC</span> · <span class="ver" id="version">v8</span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="sound">Sound Design</button>
     <button class="tab" role="tab" data-tab="lighting">Lighting Design</button>
@@ -143,7 +143,7 @@
 <div class="panel" id="panel-sound" role="tabpanel">
   <p class="lead">Receiver: <b>Arcam Radia AVA15</b> · Layout: <b>7.1.4</b></p>
   <nav>
-    <a href="#summary">Summary</a><a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
+    <a href="#summary">Summary</a><a href="#compare">Receiver comparison</a><a href="#equipment">Equipment</a><a href="#diagram">Diagram</a>
     <a href="#channels">Channel map</a><a href="#modes">Modes</a><a href="#control">Control</a><a href="#open">Open items</a>
   </nav>
 
@@ -159,8 +159,70 @@
   </div>
 </section>
 
+<section id="compare">
+  <h2><span class="n">02</span> Receiver comparison <span class="tag future">under review</span></h2>
+  <p>The plan below is still based on the AVA15. The Anthem MRX 1140 8K is being considered as an alternative; nothing else changes until the team decides.</p>
+  <table>
+    <tr><th></th><th>Anthem MRX 1140 8K</th><th>Arcam Radia AVA15</th></tr>
+    <tr><td>Price (US)</td><td class="num">~$4,200</td><td class="num">$4,499.95</td></tr>
+    <tr><td>Powered channels</td><td><b>11</b> — full 7.1.4 from one box</td><td>9 — rear heights need the A2100i</td></tr>
+    <tr><td>Processing</td><td>15.2</td><td>12</td></tr>
+    <tr><td>Power (8 Ω)</td><td>140 W ×5 Class AB + 60 W ×6 Class D</td><td>85 W ×9 Class D</td></tr>
+    <tr><td>Room correction</td><td>ARC Genesis, all features included</td><td>Dirac Live included; Bass Control and ART are paid add-ons</td></tr>
+    <tr><td>Subwoofer outputs</td><td>2, independently calibrated</td><td>1</td></tr>
+    <tr><td>HDMI</td><td>7 in / 3 out (incl. Zone 2)</td><td>7 in / 2 out</td></tr>
+    <tr><td>Formats</td><td>Atmos, DTS:X, IMAX Enhanced</td><td>Atmos, DTS:X, MPEG-H (no IMAX or Auro-3D per Arcam spec sheet)</td></tr>
+    <tr><td>Streaming</td><td>More limited</td><td>AirPlay, Google Cast, Spotify, Tidal, Qobuz Connect, Bluetooth with Auracast</td></tr>
+    <tr><td>Control / integration</td><td>IP; 3× 12 V trigger outputs; official Home Assistant integration</td><td>LAN, RS-232, IR; control protocol still to confirm</td></tr>
+    <tr><td>Weight / rack</td><td>33.6 lb; 4U rack kit sold separately</td><td>22 lb</td></tr>
+  </table>
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h3 style="margin-top:0">Anthem MRX 1140 8K</h3>
+      <div class="k" style="color:var(--ok)">Pros</div>
+      <ul>
+        <li>Runs the full 7.1.4 from one box — no A2100i, trigger cable or extra rack space</li>
+        <li>ARC Genesis includes full sub and phase calibration</li>
+        <li>High-power Class AB channels go to the R6 Metas</li>
+        <li>Two independent sub outputs for a second sub later</li>
+        <li>Official Home Assistant integration simplifies MFS Control Center</li>
+      </ul>
+      <div class="k" style="color:var(--warn);margin-top:10px">Cons</div>
+      <ul>
+        <li>60 W channels drive two 4 Ω KEF surrounds and all four Dômes — less headroom</li>
+        <li>Less built-in streaming</li>
+        <li>Bigger and heavier; plainer interface</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Arcam Radia AVA15</h3>
+      <div class="k" style="color:var(--ok)">Pros</div>
+      <ul>
+        <li>Arcam's music-first sound tuning</li>
+        <li>Large colour display and modern streaming built in</li>
+        <li>Dirac ART available later if bass problems show up</li>
+        <li>All 9 channels identical</li>
+      </ul>
+      <div class="k" style="color:var(--warn);margin-top:10px">Cons</div>
+      <ul>
+        <li>Only 9 powered channels — 7.1.4 needs the A2100i</li>
+        <li>Only 1 sub output</li>
+        <li>Best bass correction (Dirac Bass Control + ART) costs ~$600 extra</li>
+        <li>Brand-new platform; network control protocol not yet confirmed</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Cost for this room</h3>
+  <table class="price">
+    <tr><th>Option</th><th>Includes</th><th>Total</th></tr>
+    <tr><td>Arcam AVA15</td><td>AVA15 + Russound A2100i + trigger cable · 2 rack devices</td><td class="num">≈ $4,870–4,910</td></tr>
+    <tr><td>Anthem MRX 1140 8K</td><td>Receiver only · sub calibration included</td><td class="num">≈ $4,200</td></tr>
+  </table>
+  <p class="small">US list / dealer prices for comparison; local Indonesian quotes will differ. Some retailers list the AVA15 at 100 W and with Auro-3D; figures above follow Arcam's spec sheet.</p>
+</section>
+
 <section id="equipment">
-  <h2><span class="n">02</span> Equipment</h2>
+  <h2><span class="n">03</span> Equipment</h2>
   <div class="grid">
     <div class="card">
       <h3 style="margin-top:0">Room / cinema</h3>
@@ -199,7 +261,7 @@
 </section>
 
 <section id="diagram">
-  <h2><span class="n">03</span> System diagram</h2>
+  <h2><span class="n">04</span> System diagram</h2>
   <div class="diagram">
   <svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif" role="img" aria-label="Wiring diagram">
     <defs>
@@ -278,7 +340,7 @@
 </section>
 
 <section id="channels">
-  <h2><span class="n">04</span> AVA15 channel map · 7.1.4</h2>
+  <h2><span class="n">05</span> AVA15 channel map · 7.1.4</h2>
   <table>
     <tr><th>AVA15 output</th><th>Speaker</th><th>Notes</th></tr>
     <tr><td>Front L / C / R</td><td>KEF R6 Meta ×3</td><td>80 Hz crossover</td></tr>
@@ -292,7 +354,7 @@
 </section>
 
 <section id="modes">
-  <h2><span class="n">05</span> Operating modes</h2>
+  <h2><span class="n">06</span> Operating modes</h2>
   <div class="modes">
     <div class="mode">
       <h4>Studio</h4>
@@ -331,7 +393,7 @@
 </section>
 
 <section id="control">
-  <h2><span class="n">06</span> Control &amp; automation</h2>
+  <h2><span class="n">07</span> Control &amp; automation</h2>
   <div class="grid">
     <div class="card"><div class="k">Hub</div><div class="v">MFS Control Center</div><div class="d">Custom web/iPad dashboard running on Home Assistant. Each mode is a scene, so audio, sub, projector and lighting change together.</div></div>
     <div class="card"><div class="k">AVA15</div><div class="v">IP / RS-232 (to confirm)</div><div class="d">Expected from earlier Arcam models and community Home Assistant integrations. <b>Get the AVA15 custom-install notes from Audio Centre before buying.</b></div></div>
@@ -343,7 +405,7 @@
 </section>
 
 <section id="open">
-  <h2><span class="n">07</span> Open items</h2>
+  <h2><span class="n">08</span> Open items</h2>
   <ol class="items">
     <li>Confirm the AVA15 control protocol (IP / RS-232) — ask Audio Centre for the custom-install notes.</li>
     <li>Confirm Neumann KH310 II network mute control.</li>
