@@ -118,7 +118,7 @@
     <div class="card"><div class="k">Layout</div><div class="v">7.1.4</div><div class="d">AVA15 powers L/C/R, four surrounds and the top front Focals. The top rear Focals run from the pre-outs.</div></div>
     <div class="card"><div class="k">Height amp</div><div class="v">Russound A2100i</div><div class="d">2-channel Class D, 100 W/ch into 8 Ω, 1U half-rack with ears included, 100–240 V, switched on and off by the AVA15's 12 V trigger.</div></div>
     <div class="card"><div class="k">Studio vs room</div><div class="v">Two separate systems</div><div class="d">Neumann KH310 II run from the Apollo x8. Room speakers run from the AVA15. The JL E112 sub is shared through a relay switch.</div></div>
-    <div class="card"><div class="k">Control</div><div class="v">Home Assistant hub</div><div class="d">ESP32 sub relay + WLED lighting + AVA15, driven from one custom web/iPad dashboard.</div></div>
+    <div class="card"><div class="k">Control</div><div class="v">MFS Control Center</div><div class="d">ESP32 sub relay + WLED lighting + AVA15, driven from one custom web/iPad dashboard (runs on Home Assistant).</div></div>
     <div class="card"><div class="k">Atmos film mixing</div><div class="v">Nice-to-have, not in scope</div><div class="d">Leave spare conduit to every speaker location so a discrete mixing path can be added later.</div></div>
   </div>
 </section>
@@ -229,7 +229,7 @@
     <rect x="760" y="438" width="200" height="50" rx="8" class="box"/><text x="860" y="460" class="t" text-anchor="middle">Focal Dôme Flax ×2</text><text x="860" y="477" class="s" text-anchor="middle">top rear · A2100i</text>
     <rect x="760" y="520" width="200" height="46" rx="8" class="box"/><text x="860" y="548" class="t" text-anchor="middle">BenQ W4100i</text>
 
-    <rect x="30" y="450" width="170" height="56" rx="8" class="ctl"/><text x="115" y="474" class="t" text-anchor="middle">Home Assistant</text><text x="115" y="492" class="s" text-anchor="middle">+ custom dashboard</text>
+    <rect x="30" y="450" width="170" height="56" rx="8" class="ctl"/><text x="115" y="474" class="t" text-anchor="middle">MFS Control Center</text><text x="115" y="492" class="s" text-anchor="middle">Home Assistant + dashboard</text>
     <rect x="250" y="537" width="170" height="46" rx="8" class="ctl"/><text x="335" y="565" class="t" text-anchor="middle">WLED / LEDs</text>
   </svg>
   </div>
@@ -238,7 +238,7 @@
     <span><i class="sw" style="border-color:#f2c230"></i>Speaker cable</span>
     <span><i class="sw" style="border-color:#6fd08c;border-top-style:dashed"></i>Control</span>
   </div>
-  <p class="note">Home Assistant also drives the sub switch (ESP32 over Wi-Fi) and mutes the Neumanns over the network (protocol to be confirmed). The Apollo has no open control API, so muting happens at the speakers.</p>
+  <p class="note">MFS Control Center also drives the sub switch (ESP32 over Wi-Fi) and mutes the Neumanns over the network (protocol to be confirmed). The Apollo has no open control API, so muting happens at the speakers.</p>
 </section>
 
 <section id="channels">
@@ -281,9 +281,9 @@
 <section id="control">
   <h2><span class="n">06</span> Control &amp; automation</h2>
   <div class="grid">
-    <div class="card"><div class="k">Hub</div><div class="v">Home Assistant</div><div class="d">The custom web/iPad dashboard sits on top. Each mode is a scene, so audio, sub, projector and lighting change together.</div></div>
-    <div class="card"><div class="k">AVA15</div><div class="v">IP / RS-232 (to confirm)</div><div class="d">Expected from earlier Arcam models and community HA integrations. <b>Get the AVA15 custom-install notes from Audio Centre before buying.</b></div></div>
-    <div class="card"><div class="k">Sub relay</div><div class="v">ESP32 + ESPHome</div><div class="d">Appears in HA as a switch. A miniDSP is a click-free alternative that adds sub EQ.</div></div>
+    <div class="card"><div class="k">Hub</div><div class="v">MFS Control Center</div><div class="d">Custom web/iPad dashboard running on Home Assistant. Each mode is a scene, so audio, sub, projector and lighting change together.</div></div>
+    <div class="card"><div class="k">AVA15</div><div class="v">IP / RS-232 (to confirm)</div><div class="d">Expected from earlier Arcam models and community Home Assistant integrations. <b>Get the AVA15 custom-install notes from Audio Centre before buying.</b></div></div>
+    <div class="card"><div class="k">Sub relay</div><div class="v">ESP32 + ESPHome</div><div class="d">Appears in MFS Control Center as a switch. A miniDSP is a click-free alternative that adds sub EQ.</div></div>
     <div class="card"><div class="k">Neumanns</div><div class="v">Network mute</div><div class="d">Confirm the KH310 II control protocol first.</div></div>
     <div class="card"><div class="k">Apollo</div><div class="v">No open API</div><div class="d">Mute at the speakers instead.</div></div>
     <div class="card"><div class="k">WLED</div><div class="v">JSON API + native HA</div><div class="d">Easy to script into the scenes.</div></div>
